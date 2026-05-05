@@ -1,0 +1,62 @@
+/* Custom styles for agentic engineering patterns Chinese translation */
+:root {
+  --ai-summary-bg: #f0f7ff;
+  --ai-summary-border: #4a90d9;
+}
+
+.ai-summary {
+  background: var(--ai-summary-bg);
+  border-left: 4px solid var(--ai-summary-border);
+  padding: 1rem 1.2rem;
+  margin: 1.5rem 0;
+  border-radius: 0 8px 8px 0;
+}
+.ai-summary-title {
+  font-weight: bold;
+  color: var(--ai-summary-border);
+  margin-bottom: 0.5rem;
+}
+.ai-summary-content {
+  font-size: 0.95em;
+  line-height: 1.7;
+}
+.ai-summary-divider {
+  border: none;
+  border-top: 1px solid var(--ai-summary-border);
+  opacity: 0.3;
+  margin: 0.8rem 0;
+}
+.ai-summary-meta {
+  font-size: 0.8em;
+  color: #888;
+  margin-top: 0.5rem;
+}
+
+/* Glossary table styles */
+.glossary-table {
+  width: 100%;
+}
+.glossary-table th {
+  background: #f5f5f5;
+}
+
+/* Code block enhancements */
+code {
+  font-family: 'SF Mono', 'Fira Code', monospace;
+}
+
+/* Breadcrumb / TOC improvements */
+.chapter li.chapter-item {
+  line-height: 1.6;
+}
+
+/* Dark mode overrides */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ai-summary-bg: #1a2a3a;
+    --ai-summary-border: #5a9fd9;
+  }
+  .ai-summary-meta {
+    color: #999;
+  }
+}

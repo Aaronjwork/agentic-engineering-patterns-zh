@@ -1,0 +1,1217 @@
+<!DOCTYPE HTML>
+<html lang="zh-CN" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>智能体工程模式（Agentic Engineering Patterns）</title>
+        <meta name="robots" content="noindex">
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="favicon-8114d1fc.png">
+        <link rel="stylesheet" href="css/variables-8adf115d.css">
+        <link rel="stylesheet" href="css/general-2459343d.css">
+        <link rel="stylesheet" href="css/chrome-ae938929.css">
+        <link rel="stylesheet" href="css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="theme/custom-49cd94d5.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex-b5680647.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc-9ae657ae.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">智能体工程模式（Agentic Engineering Patterns）</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+                        <a href="https://github.com/simonw/agentic-engineering-patterns" title="Git repository" aria-label="Git repository">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <!-- source: https://simonwillison.net/guides/agentic-engineering-patterns/ | translated: 2026-05-06 -->
+<h1 id="智能体工程模式"><a class="header" href="#智能体工程模式">智能体工程模式</a></h1>
+<blockquote>
+<p>原文：<a href="https://simonwillison.net/guides/agentic-engineering-patterns/">Agentic Engineering Patterns</a> — Simon Willison</p>
+</blockquote>
+<p>这是一份关于如何从编程智能体（如 Claude Code、OpenAI Codex）中获得最佳结果的模式指南。</p>
+<p><a href="https://simonwillison.net/2026/Feb/23/agentic-engineering-patterns/">原文作者引言</a></p>
+<h2 id="目录"><a class="header" href="#目录">目录</a></h2>
+<h3 id="原则"><a class="header" href="#原则">原则</a></h3>
+<ol>
+<li><a href="#什么是智能体工程">什么是智能体工程？</a></li>
+<li><a href="#代码现在很便宜">代码现在很便宜</a></li>
+<li><a href="#囤积你会做的事情">囤积你会做的事情</a></li>
+<li><a href="#ai-应该帮我们产出更好的代码">AI 应该帮我们产出更好的代码</a></li>
+<li><a href="#反模式应该避免的事">反模式：应该避免的事</a></li>
+</ol>
+<h3 id="与编程智能体协作"><a class="header" href="#与编程智能体协作">与编程智能体协作</a></h3>
+<ol>
+<li><a href="#编程智能体如何工作">编程智能体如何工作</a></li>
+<li><a href="#使用-git-配合编程智能体">使用 Git 配合编程智能体</a></li>
+<li><a href="#子智能体">子智能体</a></li>
+</ol>
+<h3 id="测试与质量保证"><a class="header" href="#测试与质量保证">测试与质量保证</a></h3>
+<ol>
+<li><a href="#红绿-tdd">红/绿 TDD</a></li>
+<li><a href="#先跑测试">先跑测试</a></li>
+<li><a href="#智能体手动测试">智能体手动测试</a></li>
+</ol>
+<h3 id="理解代码"><a class="header" href="#理解代码">理解代码</a></h3>
+<ol>
+<li><a href="#线性走读">线性走读</a></li>
+<li><a href="#交互式讲解">交互式讲解</a></li>
+</ol>
+<h3 id="带注解的提示词"><a class="header" href="#带注解的提示词">带注解的提示词</a></h3>
+<ol>
+<li><a href="#用-webassembly-和-gifsicle-做-gif-优化">用 WebAssembly 和 Gifsicle 做 GIF 优化</a></li>
+<li><a href="#给我的博客到邮件工具添加新内容类型">给我的博客到邮件工具添加新内容类型</a></li>
+</ol>
+<h3 id="附录"><a class="header" href="#附录">附录</a></h3>
+<ol>
+<li><a href="#我使用的提示词">我使用的提示词</a></li>
+</ol>
+<h2 id="关于本翻译"><a class="header" href="#关于本翻译">关于本翻译</a></h2>
+<ul>
+<li>原文作者：<a href="https://simonwillison.net/">Simon Willison</a></li>
+<li>原文采用「活文档」形式持续更新，翻译版本记录翻译日期用于版本追踪</li>
+<li>每篇文章开头包含 AI 摘要，提取核心观点并附加译者解读（非原文内容，仅供参考）</li>
+<li>术语翻译遵循<a href="#术语表">术语表</a></li>
+<li>使用 <a href="https://rust-lang.github.io/mdBook/">mdBook</a> 构建，支持全文搜索</li>
+</ul>
+<h2 id="构建"><a class="header" href="#构建">构建</a></h2>
+<pre><code class="language-bash"># 安装 mdBook
+cargo install mdbook
+
+# 本地预览
+mdbook serve
+
+# 构建静态 HTML（输出到 docs/ 目录）
+mdbook build
+</code></pre>
+<hr>
+<blockquote>
+<p>原文：<a href="https://simonwillison.net/guides/agentic-engineering-patterns/">https://simonwillison.net/guides/agentic-engineering-patterns/</a> · 翻译日期：2026-05-06</p>
+</blockquote>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="术语表"><a class="header" href="#术语表">术语表</a></h1>
+<p>翻译时使用的术语对照表，确保全文术语统一。</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>原文</th><th>译法</th><th>说明</th></tr>
+</thead>
+<tbody>
+<tr><td>agentic engineering</td><td>智能体工程</td><td>使用编程智能体辅助软件开发的方法论</td></tr>
+<tr><td>coding agent</td><td>编程智能体</td><td>能编写和执行代码的 AI 智能体</td></tr>
+<tr><td>agent</td><td>智能体</td><td>在循环中运行工具以达成目标的软件</td></tr>
+<tr><td>vibe coding</td><td>氛围编程</td><td>Andrej Karpathy 提出的术语，指不经审查就让 LLM 生成代码</td></tr>
+<tr><td>subagent</td><td>子智能体</td><td>主智能体分派出去的独立副本</td></tr>
+<tr><td>context limit / context window</td><td>上下文限制 / 上下文窗口</td><td>LLM 能同时处理的最大 token 量</td></tr>
+<tr><td>system prompt</td><td>系统提示词</td><td>给 LLM 设定的基础指令</td></tr>
+<tr><td>token</td><td>token</td><td>文本的最小处理单位，保留原文不翻译</td></tr>
+<tr><td>LLM (Large Language Model)</td><td>大语言模型（LLM）</td><td>首次出现写全称+缩写，后续可用 LLM</td></tr>
+<tr><td>TDD (Test Driven Development)</td><td>测试驱动开发（TDD）</td><td>先写测试再写代码的开发方法</td></tr>
+<tr><td>red/green TDD</td><td>红/绿 TDD</td><td>TDD 的具体执行流程：红阶段（测试失败）→绿阶段（测试通过）</td></tr>
+<tr><td>prompt</td><td>提示词</td><td>给 LLM 下达的指令</td></tr>
+<tr><td>tool</td><td>工具</td><td>智能体可调用的功能（文件读写、命令执行等）</td></tr>
+<tr><td>hallucination</td><td>幻觉</td><td>LLM 生成看似合理但实际错误的内容</td></tr>
+<tr><td>artifact</td><td>Artifact</td><td>Claude 的内置功能，保留产品名首字母大写</td></tr>
+<tr><td>YAGNI</td><td>YAGNI 原则</td><td>“你不会需要它”——不过度设计的原则</td></tr>
+<tr><td>refactor</td><td>重构</td><td>不改变外部行为的前提下改善代码内部结构</td></tr>
+<tr><td>prompt engineering</td><td>提示词工程</td><td>设计提示词以获取最佳 LLM 输出的技巧</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="用语约定"><a class="header" href="#用语约定">用语约定</a></h2>
+<ul>
+<li>“I” 翻译为“我“（保留 Simon 的第一人称）</li>
+<li>“you” 翻译为“你“（保持直接对话感）</li>
+<li>英文专业术语（如 CLI、API、UI、HTML、CSS、JavaScript、Python 等）保留原文不翻译</li>
+<li>产品名（Claude Code、OpenAI Codex、Gemini CLI 等）保留原文</li>
+<li>URL 全部保留</li>
+<li>代码块完全不改动</li>
+</ul>
+<div style="break-before: page; page-break-before: always;"></div><!-- source: https://simonwillison.net/guides/agentic-engineering-patterns/what-is-agentic-engineering/ | translated: 2026-05-06 -->
+<h1 id="什么是智能体工程"><a class="header" href="#什么是智能体工程">什么是智能体工程？</a></h1>
+<blockquote>
+<p>[!ai-summary] 核心摘要</p>
+<p><strong>核心观点</strong>：Simon Willison 用「智能体工程」来描述借助编程智能体（能编写并执行代码的 AI 工具）来开发软件的实践。编程智能体的核心定义是：<strong>智能体在循环中运行工具以达成目标</strong>。代码执行能力是让智能体工程成为可能的关键——LLM 生成代码后能实际运行、迭代，直到产生可工作的软件。</p>
+<p>人类的角色转变为决定「写什么代码」，而非「怎么写」。工程的核心始终是理解问题空间、评估各种方案及其权衡。编程智能体降低了代码编写的成本，但人类仍需负责：提供合适的工具、精确描述问题、验证结果。</p>
+<p><strong>我的解读</strong>：Simon 把 vibe coding（氛围编程）严格限定为 Andrej Karpathy 的原意——不经审查就让 LLM 产生代码——以此与经过验证的智能体辅助开发区分开来。这个区分很重要：它澄清了用 LLM 写代码并不自动等于「没有工程纪律」。智能体工程的价值主张不是在速度上妥协质量，而是用更低成本获得同等级甚至更高质量的产出。</p>
+</blockquote>
+<hr>
+<p>我使用<strong>智能体工程</strong>这个术语来描述借助编程智能体来开发软件的实践。</p>
+<p>什么是<strong>编程智能体</strong>？它们是能编写并执行代码的智能体。常见的例子包括 <a href="https://code.claude.com/">Claude Code</a>、<a href="https://openai.com/codex/">OpenAI Codex</a> 和 <a href="https://geminicli.com/">Gemini CLI</a>。</p>
+<p>什么是<strong>智能体</strong>？清晰地定义这个术语是 AI 研究者至少<a href="https://simonwillison.net/2024/Oct/12/michael-wooldridge/">从 1990 年代起</a>就感到困扰的挑战。但至少在大语言模型（LLM）领域——如 GPT-5、Gemini 和 Claude——我所接受的这个定义是：</p>
+<p><strong>智能体在循环中运行工具以达成目标</strong></p>
+<p>「智能体」是一个软件，它用你的提示词调用 LLM 并传给它一组工具定义，然后调用 LLM 请求的任何工具并将结果反馈给 LLM。</p>
+<p>对于编程智能体来说，这些工具中包括一个能执行代码的工具。</p>
+<p>你向编程智能体提示一个目标。智能体随后在循环中生成并执行代码，直到目标达成。</p>
+<p>代码执行是让智能体工程成为可能的决定性能力。如果无法直接运行代码，LLM 输出的任何内容价值都有限。有了代码执行能力，这些智能体就可以开始迭代开发，最终产出被验证为可工作的软件。</p>
+<h2 id="智能体工程"><a class="header" href="#智能体工程">智能体工程</a></h2>
+<p>既然现在有了能写出可工作代码的软件，我们人类还剩下什么可做的？</p>
+<p>答案是：<strong>太多了</strong>。</p>
+<p>编写代码从来就不是软件工程师的唯一活动。这门手艺的核心始终是弄清楚<strong>要写什么代码</strong>。任何给定的软件问题都有几十种潜在解决方案，每种都有自己的权衡。我们的工作是评估这些选项，找出最适合我们特定环境和需求的那个。</p>
+<p>从编程智能体中获取出色成果本身就是一个深奥的主题，尤其是在这个领域以惊人速度持续演进的当下。</p>
+<p>我们需要为编程智能体提供解决问题所需的工具，以恰当的细节层次描述问题，并验证和迭代结果，直到我们确信它们以稳健和可信的方式解决了我们的问题。</p>
+<p>LLM 不会从过去的错误中学习，但编程智能体可以——前提是我们有意识地根据沿途学到的经验更新我们的指令和工具套件。</p>
+<p>有效使用时，编程智能体可以帮助我们对接手的项目更有野心。智能体工程应该帮助我们产出更多、质量更好的代码，解决更有影响力的问题。</p>
+<h2 id="这不就是氛围编程吗"><a class="header" href="#这不就是氛围编程吗">这不就是氛围编程吗？</a></h2>
+<p>「氛围编程」这个术语由 <a href="https://twitter.com/karpathy/status/1886192184808149383">Andrej Karpathy 在 2025 年 2 月创造</a>——巧合的是，这恰好比 Claude Code 的最初发布早了三周——用来描述给 LLM 提示让它写代码，而你「忘掉代码甚至存在」的工作方式。</p>
+<p>有些人把这个定义扩展到涵盖任何 LLM 生成代码的场景，但我认为这是错误的。氛围编程在其原始定义中更有用——我们需要一个术语来描述未经审查的、原型质量的 LLM 生成代码，以区别于作者已将其提升到生产就绪标准的代码。</p>
+<h2 id="关于本指南"><a class="header" href="#关于本指南">关于本指南</a></h2>
+<p>就像它试图覆盖的领域一样，《智能体工程模式》很大程度上是一项正在进行的工作。我的目标是识别和描述使用这些工具的、经实践证明能获得成果的模式，并且这些模式不太可能随着工具的进步而过时。</p>
+<p>我将随着新技术的出现不断添加更多章节。任何章节都不应被视为已完结。随着我们对这些模式理解的演进，我会持续更新已有章节。</p>
+<hr>
+<blockquote>
+<p>原文：<a href="https://simonwillison.net/guides/agentic-engineering-patterns/what-is-agentic-engineering/">https://simonwillison.net/guides/agentic-engineering-patterns/what-is-agentic-engineering/</a> · 翻译日期：2026-05-06</p>
+</blockquote>
+<div style="break-before: page; page-break-before: always;"></div><!-- source: https://simonwillison.net/guides/agentic-engineering-patterns/code-is-cheap/ | translated: 2026-05-06 -->
+<h1 id="代码现在很便宜"><a class="header" href="#代码现在很便宜">代码现在很便宜</a></h1>
+<blockquote>
+<p>[!ai-summary] 核心摘要</p>
+<p><strong>核心观点</strong>：采用智能体工程实践的最大挑战，是适应「代码编写成本现在几乎为零」这一后果。传统软件开发中——无论是从宏观的项目规划估算，还是微观的「这个重构值不值一小时」权衡——几乎所有工程习惯都建立在「代码是昂贵的」这一核心约束上。编程智能体彻底打破了这一前提。</p>
+<p>但「好代码」仍然昂贵。好代码意味着：能工作、我们知道它能工作、解决正确的问题、优雅处理错误、简洁最小化、有测试保护、有合适文档、设计允许未来变更、满足各种非功能性需求（可访问性、安全性、可观测性等）。智能体可以帮助实现这些，但驱动智能体的开发者仍然承担确保代码达到所需质量标准的重大责任。</p>
+<p><strong>我的解读</strong>：Simon 在这里提出了一个微妙但关键的区分——代码生成成本下降不等于软件工程成本下降。写出来的代码必须被验证、被审查、被理解。这让我想到他对「写代码」和「做工程」的区分：前者便宜了，后者仍然是智力密集型劳动。他建议的核心做法——「但凡直觉说『不值得花时间做』，用异步智能体跑一个试试看」——是一个低成本试探策略，把「不做」的决策成本也降下来了。</p>
+</blockquote>
+<hr>
+<p>采用智能体工程实践的最大挑战，是适应这样一个事实带来的后果：<strong>代码编写现在很便宜了</strong>。</p>
+<p>代码从来都是昂贵的。写出几百行干净、经过测试的代码，大多数软件开发者需要花费一整天甚至更久。我们的许多工程习惯，无论是在宏观还是微观层面，都建立在这个核心约束之上。</p>
+<p>在宏观层面，我们花费大量时间设计、估算和规划项目，以确保我们昂贵的编码时间能尽可能高效地使用。产品功能的想法需要被评估为「用那个时间能换回多少价值」——一个功能需要为其开发成本赚回数倍的回报才算值得！</p>
+<p>在微观层面，我们每天基于可用时间和预期的权衡做出数百个决定。我应该把那函数重构得更优雅一点吗——如果这要增加一小时编码时间？写文档呢？给这个边界情况加个测试值吗？为这个做个调试界面值得吗？</p>
+<p>编程智能体极大地降低了把代码敲进电脑的成本，这颠覆了<strong>太多</strong>我们现有的个人和组织层面的关于什么权衡是合理的直觉。</p>
+<p>运行并行智能体的能力让这更难评估，因为现在一个人类工程师可以同时在多个地方实现、重构、测试和文档化代码。</p>
+<h2 id="好代码仍然有成本"><a class="header" href="#好代码仍然有成本">好代码仍然有成本</a></h2>
+<p>交付新代码的价格几乎降到了免费……但交付<strong>好代码</strong>仍然比这贵得多。</p>
+<p>以下是我所说的「好代码」的含义：</p>
+<ul>
+<li><strong>代码能工作</strong>。它做自己该做的事，没有 bug</li>
+<li><strong>我们知道代码能工作</strong>。我们已采取措施向自己和他人确认代码适合其用途</li>
+<li><strong>它解决正确的问题</strong></li>
+<li><strong>它优雅且可预测地处理错误情况</strong>：它不只考虑正常路径。错误应提供足够信息，帮助未来的维护者理解出了什么问题</li>
+<li><strong>它简单且最小化</strong>——只做需要的事，以人类和机器都能理解并能在未来维护的方式</li>
+<li><strong>它受到测试的保护</strong>。测试表明它现在能工作，并作为回归套件避免它在将来悄悄坏掉</li>
+<li><strong>它有适当级别的文档</strong>，且文档反映系统的当前状态——如果代码改变了现有行为，已有文档需要同步更新</li>
+<li><strong>设计允许未来变更</strong>。保持 <a href="https://en.wikipedia.org/wiki/You_aren%27t_gonna_need_it">YAGNI</a> 很重要——为预期可能永远不会来的未来变化而增加复杂性的代码往往是坏代码——但同样重要的是不要写出让未来变更比应有难度大得多的代码</li>
+<li><strong>所有其他相关的「-ility」</strong>——可访问性、可测试性、可靠性、安全性、可维护性、可观测性、可扩展性、可用性——这些非功能性质量指标，取决于正在开发的特定软件类别</li>
+</ul>
+<p>编程智能体工具可以帮助实现其中的大部分，但驱动这些工具的开发者仍然承担确保产出代码是「好代码」（取决于当前项目所需的好代码子集）的重大责任。</p>
+<h2 id="我们需要建立新习惯"><a class="header" href="#我们需要建立新习惯">我们需要建立新习惯</a></h2>
+<p>挑战在于发展新的个人和组织习惯，以响应智能体工程带来的新能力和新机会。</p>
+<p>这些最佳实践在整个行业中仍在摸索中。我自己也仍在摸索。</p>
+<p>目前我认为我们能做的最好的事是<strong>质疑自己的直觉</strong>：任何时候我们的直觉说「别做那个，不值得花时间」，无论如何发一个提示词出去，放在一个异步智能体会话里，最坏的结果不过是十分钟后回来发现它不值得那些 token。</p>
+<hr>
+<blockquote>
+<p>原文：<a href="https://simonwillison.net/guides/agentic-engineering-patterns/code-is-cheap/">https://simonwillison.net/guides/agentic-engineering-patterns/code-is-cheap/</a> · 翻译日期：2026-05-06</p>
+</blockquote>
+<div style="break-before: page; page-break-before: always;"></div><!-- source: https://simonwillison.net/guides/agentic-engineering-patterns/hoard-things-you-know-how-to-do/ | translated: 2026-05-06 -->
+<h1 id="囤积你会做的事情"><a class="header" href="#囤积你会做的事情">囤积你会做的事情</a></h1>
+<blockquote>
+<p>[!ai-summary] 核心摘要</p>
+<p><strong>核心观点</strong>：软件工程能力的很大一部分是知道「什么可能、什么不可能」以及「怎么做到」。Simon 的核心建议是：囤积你已验证过「我会做这件事」的答案和可运行代码。他通过博客、TIL 笔记、GitHub 仓库、LLM 辅助构建的 HTML 工具和研究项目来收集这些资产。最强大的提效模式是<strong>把多个已有工作范例组合成新方案</strong>——他用 Tesseract.js + PDF.js 在几分钟内就做出了一个浏览器端 OCR 工具来证明这一点。</p>
+<p>编程智能体的出现让这种囤积变得更有价值：一旦你把某个诀窍文档化并附上可运行代码，你的智能体就可以查阅并复用，本质上你只需要搞懂某个技巧一次，之后智能体就能帮你复用到所有类似场景。</p>
+<p><strong>我的解读</strong>：这篇文章揭示了一个被低估的编程方法论——「组合式编程」。很多开发者认为编程就是从头写新代码，但 Simon 的策略更像是乐高式搭建：积积累足够多的已验证模块，然后交配重组。编程智能体是他的乐高搭建手。这也解释了为什么他做了 1000+ 个 GitHub 仓库：那不是收藏，那是原料库。这对我自己的实践有一个直接影响：应该坚持把每个技术探索都写成可运行的微型项目，而不是探究完就丢掉。</p>
+</blockquote>
+<hr>
+<p>我关于高效使用编程智能体的许多建议，都是我在没有它们之前的职业生涯中发现有用的建议的延伸。这里是一个绝佳的例子：<strong>囤积你会做的事情</strong>。</p>
+<p>构建软件的一大技能是理解什么可能、什么不可能，以及至少对这些事情的实现方式有一个粗略的概念。</p>
+<p>这些问题可能很广泛，也可能相当冷僻。一个网页能否仅用 JavaScript 运行 OCR？一个 iPhone 应用能否在应用没有运行时配对蓝牙设备？我们能否在 Python 中处理一个 100GB 的 JSON 文件而不用把整个文件加载到内存中？</p>
+<p>你脑海中这类问题的答案越多，你就越有可能发现用技术解决问题的机会——以其他人可能还没想到过的方式。</p>
+<p>对这些问题答案有信心最好的方式，是见过<strong>可运行的代码</strong>来展示它们。知道某事在理论上是可能的，和亲眼见过它被做到不是一回事。作为一名软件专业人士，要培养的一项关键资产就是这类问题的深度答案集合，并附上这些答案的证明。</p>
+<p>我以多种方式囤积这类解决方案。我的<a href="https://simonwillison.net">博客</a>和 <a href="https://til.simonwillison.net">TIL 博客</a>里塞满了关于我搞清楚如何做到的事情的笔记。我有<a href="https://github.com/simonw">超过一千个 GitHub 仓库</a>收集我为不同项目写的代码，其中许多是展示某个关键思想的小型概念验证。</p>
+<p>最近我使用 LLM 来帮助扩展我收集的「解决有趣问题的代码方案」。</p>
+<p><a href="https://tools.simonwillison.net">tools.simonwillison.net</a> 是我最大的 LLM 辅助工具和原型集合。我用它来收集我称之为 <a href="https://simonwillison.net/2025/Dec/10/html-tools/">HTML 工具</a>的东西——嵌入 JavaScript 和 CSS、解决特定问题的单 HTML 页面。</p>
+<p>我的 <a href="https://github.com/simonw/research">simonw/research</a> 仓库有更大、更复杂的例子，我在其中挑战编程智能体去研究一个问题，并带回可工作的代码以及一份详细描述其发现结果的书面报告。</p>
+<h2 id="从你的囤积中重组"><a class="header" href="#从你的囤积中重组">从你的囤积中重组</a></h2>
+<p>为什么要收集所有这些东西？除了帮助你自己构建和扩展能力外，你沿途生成的资产会成为编程智能体强大的输入。</p>
+<p>我最喜欢的提示词模式之一是告诉智能体通过组合两个或更多已有的工作范例来构建新东西。</p>
+<p>帮助我明确这个模式有多有效的一个项目，是我添加到工具集合里的第一个东西——一个基于浏览器的 <a href="https://tools.simonwillison.net/ocr">OCR 工具</a>，<a href="https://simonwillison.net/2024/Mar/30/ocr-pdfs-images/">这里有更详细的描述</a>。</p>
+<p>我想要一个简单、基于浏览器的工具来对 PDF 文件的页面做 OCR——特别是那些完全由扫描图像组成、完全没有文本版本的 PDF。</p>
+<p>我之前试验过在浏览器中运行 <a href="https://tesseract.projectnaptha.com/">Tesseract.js OCR 库</a>，发现它非常强大。这个库提供了成熟的 Tesseract OCR 引擎的 WebAssembly 构建，让你可以通过 JavaScript 调用它从图像中提取文本。</p>
+<p>但我不想处理图像，我想处理 PDF。然后我想起我还用过 Mozilla 的 <a href="https://mozilla.github.io/pdf.js/">PDF.js</a> 库，它除了其他功能之外，可以把 PDF 的各个页面渲染成图像。</p>
+<p>我的笔记里有两个库的 JavaScript 片段。</p>
+<p>这是我喂给模型（当时是 Claude 3 Opus）的完整提示词，组合了我的两个例子并描述了我想要的解决方案：</p>
+<blockquote>
+<p><code>Build an artifact (HTML+JS) that uses Tesseract.js and PDF.js to let me drag a PDF onto the page and will OCR every page and show me the extracted text.</code></p>
+</blockquote>
+<p>这完美地工作了！模型生成了一个恰好做到我需要的事情的概念验证页面。</p>
+<p>我最终<a href="https://gist.github.com/simonw/6a9f077bf8db616e44893a24ae1d36eb">和它迭代了几次</a>来达到我的最终效果，但只花了几分钟就构建出了一个我从那以后一直在受益的真正有用的工具。</p>
+<h2 id="编程智能体让这更强大"><a class="header" href="#编程智能体让这更强大">编程智能体让这更强大</a></h2>
+<p>我是在 2024 年 3 月构建那个 OCR 例子的，比 Claude Code 的首个发布早了将近一年。编程智能体让囤积工作范例变得更有价值。</p>
+<p>如果你的编程智能体有互联网访问权限，你可以让它做类似这样的事：</p>
+<blockquote>
+<p><code>Fetch https://tools.simonwillison.net/ocr with curl, read that code and use it to build me a new OCR tool that also lets me manually crop the images before running OCR.</code></p>
+</blockquote>
+<p>（我指定了 <code>curl</code>，因为 Claude Code 默认使用 WebFetch 工具，该工具会摘要页面内容而非返回原始 HTML。）</p>
+<p>编程智能体极其擅长搜索，这意味着你可以在自己机器上运行它们并告诉它们去哪找你希望它们做的事的示例：</p>
+<blockquote>
+<p><code>Figure out how I implemented image rotation on upload to my Django blog, then build the same feature for this new project in the new_blog/ directory.</code></p>
+</blockquote>
+<p>通常这就够了——智能体会启动一个搜索子智能体来调查，只拉回它完成任务所需的细节。</p>
+<p>由于我的研究代码大多公开，我经常让编程智能体把我的仓库克隆到 <code>/tmp</code> 并用它们作为输入：</p>
+<blockquote>
+<p><code>Clone my simonw/tools repo to /tmp/tools and run a browser preview of the /tmp/tools/index.html file to look at all of the HTML tools I've built. Then clone my simonw/simonwillisonblog repo to /tmp/blog and figure out how my pagination system works. I want to build a new tool that combines concepts from both.</code></p>
+</blockquote>
+<p>这里的核心思想是：编程智能体意味着我们只需要搞清楚某个有用技巧一次。如果那个技巧随后被文档化并附上可运行代码，我们的智能体就能查阅那个例子并用它来解决未来任何形状类似的项目。</p>
+<hr>
+<blockquote>
+<p>原文：<a href="https://simonwillison.net/guides/agentic-engineering-patterns/hoard-things-you-know-how-to-do/">https://simonwillison.net/guides/agentic-engineering-patterns/hoard-things-you-know-how-to-do/</a> · 翻译日期：2026-05-06</p>
+</blockquote>
+<div style="break-before: page; page-break-before: always;"></div><!-- source: https://simonwillison.net/guides/agentic-engineering-patterns/better-code/ | translated: 2026-05-06 -->
+<h1 id="ai-应该帮我们产出更好的代码"><a class="header" href="#ai-应该帮我们产出更好的代码">AI 应该帮我们产出更好的代码</a></h1>
+<blockquote>
+<p>[!ai-summary] 核心摘要</p>
+<p><strong>核心观点</strong>：很多开发者担心外包代码给 AI 会导致质量下降。Simon 的观点是：交出更烂的代码是一个<strong>选择</strong>，我们可以选择交出更好的代码。他使用「技术债务」框架来分析：技术债务来自权衡——「按正确方式做太花时间所以走捷径」——而常见的技术债务修复（API 重设计、命名规范化、消除重复代码、拆分大文件）恰好是编程智能体的理想应用场景。这些变更在概念上简单但工作量大，智能体可以在后台异步完成，人只需要在 PR 中审查结果。</p>
+<p>此外，智能体还可以用于<strong>探索性原型开发</strong>：在决定技术选型时，让智能体同时测试多种方案比空想决策更有说服力。最重要的是，智能体遵循指令，但我们可以根据经验不断改进这些指令——这形成了 Simon 所说的「复合工程循环」。</p>
+<p><strong>我的解读</strong>：这篇文章的价值观部分比技术部分更有力。它推翻了一个隐性假设：AI 辅助开发=质量妥协。Simon 的立场很清晰——如果你用 AI 写出了更差的代码，那是你的流程有问题，不是 AI 的问题。他把技术债务修复定位为智能体的杀手级应用很聪明，因为这类工作天然适合「定义清楚→让机器执行→人类审核」的流程。关于「复合工程循环」——每次智能体会话结束时做回顾、记录什么有效——这个习惯在我自己的工作中也是最能拉开差距的。</p>
+</blockquote>
+<hr>
+<p>许多开发者担心把代码外包给 AI 工具会导致质量下降，产生匆忙产出的糟糕代码，其速度之快让决策者愿意忽视其缺陷。</p>
+<p>如果采用编程智能体可证实地降低了你所产出的代码和功能的质量，你应该直接解决这个问题：找出流程中哪些方面在损害输出质量，然后修复它们。</p>
+<p>用智能体交付更烂的代码是一个<strong>选择</strong>。我们可以选择交付<a href="#好代码仍然有成本">更好的代码</a>。</p>
+<h2 id="避免承担技术债务"><a class="header" href="#避免承担技术债务">避免承担技术债务</a></h2>
+<p>我喜欢用技术债务的框架来思考交付更好代码的问题。我们承担技术债务是权衡的结果：按「正确方式」做会花太长时间，所以我们在手头时间约束下工作，寄希望于项目能存活到未来偿还债务的时候。</p>
+<p>减轻技术债务的最佳方式是<strong>一开始就不要承担它</strong>。</p>
+<p>以我的经验，常见的技术债务修复可以归结为那些<strong>简单但耗时</strong>的变更：</p>
+<ul>
+<li>我们最初的 API 设计没有覆盖后来出现的一个重要场景。修复那个 API 需要在数十个不同地点修改代码，所以更快的方式是新增一个略微不同的 API，忍受重复</li>
+<li>我们早期对一个概念的命名很糟糕——比如用 teams 而不是 groups——但在代码里全面清理命名的工程量太大，所以我们只在 UI 里修</li>
+<li>系统随着时间积累了重复但略有不同的功能，需要合并和重构</li>
+<li>某个文件已经膨胀到几千行，理想情况下应该拆分为独立模块</li>
+</ul>
+<p>所有这些变更概念上都很简单，但仍需要专门投入时间，而在有更紧迫问题的情况下这很难证明合理性。</p>
+<h2 id="编程智能体可以帮我们处理这些"><a class="header" href="#编程智能体可以帮我们处理这些">编程智能体可以帮我们处理这些</a></h2>
+<p>像这样的重构任务是编程智能体的<strong>理想</strong>应用场景。</p>
+<p>启动一个智能体，告诉它要改什么，然后让它在分支或 worktree 里后台运行。</p>
+<p>我通常用异步编程智能体来做这个，比如 <a href="https://jules.google.com/">Gemini Jules</a>、<a href="https://developers.openai.com/codex/cloud/">OpenAI Codex web</a> 或 <a href="https://code.claude.com/docs/en/claude-code-on-the-web">Claude Code web</a>。这样我可以在不打断笔记本电脑上工作流的情况下运行那些重构任务。</p>
+<p>在 Pull Request 中评估结果。如果好的话就合入。如果差不多到位了，追加提示告诉它哪里要改。如果不好，丢掉。</p>
+<p>这些代码改进的成本已经降得如此之低，以至于我们可以对小代码异味和不便采取零容忍态度。</p>
+<h2 id="ai-工具让我们考虑更多选项"><a class="header" href="#ai-工具让我们考虑更多选项">AI 工具让我们考虑更多选项</a></h2>
+<p>任何软件开发任务都有大量可选的实现方式。一些最严重的技术债务来自于在规划阶段做出糟糕的选择——错过了某个明显的简单方案，或者选了后来发现不太合适的技术。</p>
+<p>LLM 可以帮我们确保不会漏掉那些我们可能没想到过的明显方案。它们只会建议训练数据中常见的方案，但这些往往是<a href="https://boringtechnology.club">最无聊但最可能奏效的技术</a>。</p>
+<p>更重要的是，编程智能体可以助力<strong>探索性原型开发</strong>。</p>
+<p>做出自信技术选择的最佳方式是用原型证明其适用性。</p>
+<p>Redis 是否适合一个有几千并发用户的网站的活动信息流？</p>
+<p>最确定的验证方式是搭一个该系统模拟并对其跑负载测试看看什么会坏。</p>
+<p>编程智能体可以通过一个精心撰写的提示词来构建这类模拟，把这种实验的成本降到几乎为零。由于成本极低，我们可以同时跑多个实验，测试多种方案，选出最适合我们问题的那个。</p>
+<h2 id="拥抱复合工程循环"><a class="header" href="#拥抱复合工程循环">拥抱复合工程循环</a></h2>
+<p>智能体遵循指令。我们可以基于之前的经验持续改进这些指令，让未来的运行取得更好的结果。</p>
+<p>Every 公司的 Dan Shipper 和 Kieran Klaassen 将他们的公司使用编程智能体的方法描述为<a href="https://every.to/chain-of-thought/compound-engineering-how-every-codes-with-agents">复合工程</a>。他们完成的每个编程项目都以回顾结束，他们称之为<strong>复合步骤</strong>——在这步中，他们记录下什么有效并将其文档化，供未来的智能体运行使用。</p>
+<p>如果我们想从智能体那里得到最好结果，我们应该致力于持续提升代码库质量。小的改进会复合增长。过去耗时的质量提升现在成本已经降到即便同时交付新功能也没有借口不投资质量的水平。编程智能体意味着我们终于可以两者兼顾。</p>
+<hr>
+<blockquote>
+<p>原文：<a href="https://simonwillison.net/guides/agentic-engineering-patterns/better-code/">https://simonwillison.net/guides/agentic-engineering-patterns/better-code/</a> · 翻译日期：2026-05-06</p>
+</blockquote>
+<div style="break-before: page; page-break-before: always;"></div><!-- source: https://simonwillison.net/guides/agentic-engineering-patterns/anti-patterns/ | translated: 2026-05-06 -->
+<h1 id="反模式应该避免的事"><a class="header" href="#反模式应该避免的事">反模式：应该避免的事</a></h1>
+<blockquote>
+<p>[!ai-summary] 核心摘要</p>
+<p><strong>核心观点</strong>：在智能体工程这个新世界中，有一个行为是明确的反模式——<strong>把未经审查的代码丢给协作者</strong>。如果你提交一个包含数百甚至数千行由智能体生成的代码的 PR，而你自己没有花功夫确认这些代码能工作，你实际上是把真正的工作外包给了代码审阅者。Simon 列出了一个好的智能体工程 PR 的特征：代码能工作且审查者确信它能工作、变更粒度小便于审查、附带上下文说明（关联 issue、手动测试笔记、截图或视频等）。</p>
+<p><strong>我的解读</strong>：这可能是整本指南里最带有个人情绪的一章——Simon 显然被未经审查的 AI 生成 PR 烦过。他的愤怒是有道理的：智能体降低了代码生成成本，但同时也降低了「发出一个垃圾 PR」的成本。他说的实践建议非常具体：小 PR 优于大 PR、附带审查证据、PR 描述你自己也要读。这本质上是在说：工具变了，但工程纪律——特别是对协作者时间的尊重——不能变。</p>
+</blockquote>
+<hr>
+<p>在我们奇怪的智能体工程新世界中，有一些行为属于反模式。</p>
+<h2 id="把未经审查的代码丢给协作者"><a class="header" href="#把未经审查的代码丢给协作者">把未经审查的代码丢给协作者</a></h2>
+<p>这个反模式很常见且令人深感沮丧。</p>
+<p><strong>不要提交你自己没审查过的代码的 pull request</strong>。</p>
+<p>如果你开一个包含数百（或数千）行由智能体为你生成的代码的 PR，而你自己没有做确保代码能工作的工作，你是在把真正的工作外包给别人。</p>
+<p>他们自己也可以给智能体下提示词。你到底提供了什么价值？</p>
+<p>如果你把代码提交审查，你需要确信它已经准备好让其他人为此花费时间。初次审查这个环节是你的责任，不是你应该外包给别人的。</p>
+<p>一个好的智能体工程 pull request 具有以下特征：</p>
+<ul>
+<li><strong>代码能工作，且你确信它能工作</strong>。<a href="https://simonwillison.net/2025/Dec/18/code-proven-to-work/">你的工作是交付能工作的代码</a></li>
+<li><strong>变更足够小</strong>，可以让审查者高效审查而不至于增加过多额外认知负担。若干小 PR 优于一个大 PR，而有编程智能体帮助做 Git 操作，将代码拆分成独立 commit 很简单</li>
+<li><strong>PR 包含额外上下文</strong>来帮助解释变更。此变更服务的上层目标是什么？链接到相关 issue 或规格说明会有帮助</li>
+<li>智能体写出的 PR 描述看起来很有说服力。<strong>你也要审查这些！</strong> 要求别人去读你自己没读过、没验证过的文本是很无礼的</li>
+</ul>
+<p>鉴于把未经审查的代码丢给别人是如此容易，我建议附带某种你已投入额外工作的证明。关于你如何手动测试的笔记、对特定实现选择的评论、甚至展示功能工作的截图和视频，对于证明审查者的时间不会浪费在深入细节上会大有裨益。</p>
+<hr>
+<blockquote>
+<p>原文：<a href="https://simonwillison.net/guides/agentic-engineering-patterns/anti-patterns/">https://simonwillison.net/guides/agentic-engineering-patterns/anti-patterns/</a> · 翻译日期：2026-05-06</p>
+</blockquote>
+<div style="break-before: page; page-break-before: always;"></div><!-- source: https://simonwillison.net/guides/agentic-engineering-patterns/how-coding-agents-work/ | translated: 2026-05-06 -->
+<h1 id="编程智能体如何工作"><a class="header" href="#编程智能体如何工作">编程智能体如何工作</a></h1>
+<blockquote>
+<p>[!ai-summary] 核心摘要</p>
+<p><strong>核心观点</strong>：就像任何工具一样，理解编程智能体底层工作原理能帮你做出更好决策。Simon 从最基础讲起：LLM 是完成文本句子的机器学习模型，输入是 token（整数序列），输出是补全。编程智能体 = <strong>LLM + 系统提示词 + 工具 + 循环</strong>。系统提示词是给模型的行为指令（OpenAI Codex 的提示词长达数百行）；工具是智能体架构暴露给 LLM 的函数（最核心的是能执行代码的 Bash/Python 工具）；循环则是「用户提示→模型请求工具→执行工具→回传结果→模型继续」的迭代。</p>
+<p>关键细节：LLM 是无状态的，每次提示都需要回放完整对话历史。token 缓存可以降低这部分成本。2025 年的推理能力（thinking）革新让模型可以在回复前花更多 token 进行问题推理，对调试尤其有效。</p>
+<p><strong>我的解读</strong>：这是整本指南中最「教科书」的一章，但信息密度极高。理解 LLM 无状态这个事实特别关键——它解释了为什么上下文管理如此重要，也解释了子智能体的价值（新智能体 = 新上下文）。Simon 最后一句建议非常务实：「尝试自己从头构建一个简单的智能体」，理解核心循环只需要几十行代码。做一遍这个练习比读十篇文章都管用。</p>
+</blockquote>
+<hr>
+<p>就像任何工具一样，理解<a href="02-working-with-coding-agents/what-is-agentic-engineering.html">编程智能体</a>在底层如何工作，能帮你做出更好的使用决策。</p>
+<p>编程智能体是一个软件，它充当 LLM 的<strong>适配器</strong>，通过隐式提示词和实现为可调用工具的方式为 LLM 扩展额外能力。</p>
+<h2 id="大语言模型"><a class="header" href="#大语言模型">大语言模型</a></h2>
+<p>任何编程智能体的核心都是大语言模型，即 LLM。它们有诸如 GPT-5.4 或 Claude Opus 4.6 或 Gemini 3.1 Pro 或 Qwen3.5-35B-A3B 这样的名字。</p>
+<p>LLM 是一个能补全文本句子的机器学习模型。给它词组「the cat sat on the」，它（几乎肯定）会建议「mat」作为句子中的下一个词。</p>
+<p>随着这些模型变得更大、训练数据越来越多，它们可以补全更复杂的句子——比如「a python function to download a file from a URL is def download_file(url):」。</p>
+<p>LLM 实际上并不直接处理词——它们处理的是 token。一段文本被转换为一串整数 token，所以「the cat sat on the」会变成 <code>[3086, 9059, 10139, 402, 290, 220]</code>。这值得理解，因为 LLM 提供商基于处理的 token 数量收费，并且在一次能同时考虑多少 token 上有限制。</p>
+<p>你可以在 <a href="https://platform.openai.com/tokenizer">platform.openai.com/tokenizer</a> 上用 OpenAI 的 tokenizer 实验来理解这个过程。</p>
+<p>输入给 LLM 的文本叫做<strong>提示词</strong>。LLM 返回的文本叫做<strong>补全</strong>，有时也叫做<strong>回复</strong>。</p>
+<p>如今许多模型是<strong>多模态的</strong>，这意味着它们可以接受文本以外的输入。<strong>视觉 LLM</strong> 可以接受图像作为输入的一部分，也就是说你可以喂给它们草图、照片或截图。一个常见误解是这些图像需要经过单独 OCR 或图像分析的处理流程，但实际上这些输入被转换为更多的 token 整数，以和文本相同的方式处理。</p>
+<h2 id="聊天模板提示词"><a class="header" href="#聊天模板提示词">聊天模板提示词</a></h2>
+<p>最早的 LLM 作为补全引擎工作——用户需要提供一个提示词，模型随后补全它。这与上面展示的两个例子类似。</p>
+<p>这对于用户并不特别友好，所以模型大多转向使用<strong>聊天模板提示词</strong>，它能将用户的表达模拟为对话。</p>
+<p>这其实只是一种特定格式的补全提示词，看起来类似这样：</p>
+<pre><code>user: write a python function to download a file from a URL
+assistant:
+</code></pre>
+<p>这个提示词的自然补全是由 assistant（由 LLM 代表）用一些 Python 代码回答用户的问题。</p>
+<p>LLM 是无状态的：每次执行提示词时，它们都从同一块白板开始。</p>
+<p>为了维持对话的模拟，与模型通信的软件需要维护自己的状态，并在每次用户输入新的聊天提示词时重放整个现有对话：</p>
+<pre><code>user: write a python function to download a file from a URL
+assistant: def download_url(url):
+    return urllib.request.urlopen(url).read()
+user: use the requests library instead
+assistant:
+</code></pre>
+<p>由于提供商对输入和输出 token 都收费，这意味着随着对话变长，每次提示词都变得更贵，因为输入 token 的数量每次都在增长。</p>
+<h2 id="token-缓存"><a class="header" href="#token-缓存">Token 缓存</a></h2>
+<p>大多数模型提供商通过对<strong>缓存的输入 token</strong> 提供更便宜的费率来部分抵消这一点——在短时间内被处理过的共同 token 前缀可以用更低的费率计费，因为底层基础设施可以缓存并重用许多昂贵的计算。</p>
+<p>编程智能体在设计时就考虑到了这种优化——它们会避免修改更早的对话内容，以确保缓存被尽可能高效地利用。</p>
+<h2 id="调用工具"><a class="header" href="#调用工具">调用工具</a></h2>
+<p>LLM <strong>智能体</strong>的定义性特征是智能体能调用<strong>工具</strong>。但工具是什么？</p>
+<p>工具是智能体适配器向 LLM 暴露的一个函数。</p>
+<p>在提示词层面，它看起来像这样：</p>
+<pre><code>system: If you need to access the weather, end your turn with &lt;tool&gt;get_weather(city_name)&lt;/tool&gt;
+user: what's the weather in San Francisco?
+assistant:
+</code></pre>
+<p>这里 assistant 可能会回复如下文本：</p>
+<pre><code>&lt;tool&gt;get_weather("San Francisco")&lt;/tool&gt;
+</code></pre>
+<p>模型适配器软件随后从回复中提取出那个函数调用请求——很可能用正则表达式——并执行该工具。</p>
+<p>然后它将结果返回给模型，构建出如下提示词：</p>
+<pre><code>system: If you need to access the weather, end your turn with &lt;tool&gt;get_weather(city_name)&lt;/tool&gt;
+user: what's the weather in San Francisco?
+assistant: &lt;tool&gt;get_weather("San Francisco")&lt;/tool&gt;
+user: &lt;tool-result&gt;61°, Partly cloudy&lt;/tool-result&gt;
+assistant:
+</code></pre>
+<p>LLM 现在可以利用那个工具结果来帮助生成对用户问题的回答。</p>
+<p>大多数编程智能体定义了十几个或更多的工具供智能体调用。其中最强大的是那些能执行代码的工具——例如用于执行终端命令的 <code>Bash()</code> 工具，或用于运行 Python 代码的 <code>Python()</code> 工具。</p>
+<h2 id="系统提示词"><a class="header" href="#系统提示词">系统提示词</a></h2>
+<p>在前面的例子中，我包含了一条标记为「system」的初始消息，它告诉 LLM 可用的工具以及如何调用它。</p>
+<p>编程智能体通常以这样的系统提示词开始每次对话，这些提示词对用户不可见，但提供了告诉模型应该如何行为的指令。</p>
+<p>这些系统提示词可能长达数百行。这是 OpenAI Codex 截至 2026 年 3 月的<a href="https://github.com/openai/codex/blob/rust-v0.114.0/codex-rs/core/templates/model_instructions/gpt-5.2-codex_instructions_template.md">系统提示词</a>，这是理解使这些编程智能体工作所需的指令类型的一个有用的清晰范例。</p>
+<h2 id="推理"><a class="header" href="#推理">推理</a></h2>
+<p>2025 年的一大新进展是<strong>推理</strong>被引入到前沿模型家族中。</p>
+<p>推理（在 UI 中有时候展示为<strong>思考</strong>）是模型在呈现回复给用户之前，花费额外时间生成文本来讨论问题及其潜在解决方案。</p>
+<p>这可能看起来类似于一个人出声思考，并具有类似的效果。至关重要的是，它让模型能花更多时间（和更多 token）来解决问题，以期获得更好的结果。</p>
+<p>推理对于调试代码中的问题尤其有用，因为它让模型有机会在更复杂的代码路径中导航，混合使用工具调用，并利用推理阶段来跟踪函数调用追溯问题的潜在源头。</p>
+<p>许多编程智能体包含调整推理努力程度的选项，鼓励模型在更难的问题上花更多时间。</p>
+<h2 id="llm--系统提示词--工具循环"><a class="header" href="#llm--系统提示词--工具循环">LLM + 系统提示词 + 工具循环</a></h2>
+<p>信不信由你，这就是构建一个编程智能体所需的大部分内容！</p>
+<p>如果你想更深刻地理解这些东西如何工作，一个有用的练习是尝试从头自己构建一个智能体。一个简单的工具循环可以用几十行代码在现有 LLM API 之上实现。</p>
+<p>做出一个<strong>好的</strong>工具循环远比那更复杂，但基础机制却出人意料地简单明了。</p>
+<hr>
+<blockquote>
+<p>原文：<a href="https://simonwillison.net/guides/agentic-engineering-patterns/how-coding-agents-work/">https://simonwillison.net/guides/agentic-engineering-patterns/how-coding-agents-work/</a> · 翻译日期：2026-05-06</p>
+</blockquote>
+<div style="break-before: page; page-break-before: always;"></div><!-- source: https://simonwillison.net/guides/agentic-engineering-patterns/using-git-with-coding-agents/ | translated: 2026-05-06 -->
+<h1 id="使用-git-配合编程智能体"><a class="header" href="#使用-git-配合编程智能体">使用 Git 配合编程智能体</a></h1>
+<blockquote>
+<p>[!ai-summary] 核心摘要</p>
+<p><strong>核心观点</strong>：Git 是配合编程智能体工作的关键工具。智能体对 Git 的精通意味着我们可以比过去更有野心——我们不需要记住怎么用 Git 做复杂操作，只需要知道什么可以做到。Simon 列出了一系列实用提示词：「使用 init 创建仓库」「打包当前更改为一个 commit」「推送到 GitHub」「总结近期更改」「解决我的合并冲突」「找出我丢失的代码」「用 git bisect 找出是哪个 commit 引入了这个 bug」。</p>
+<p>更高级的是历史重写部分：不要将 Git 历史视为不可更改的真相记录，而应视为<strong>为辅助未来开发而精心编排的叙事</strong>。智能体可以帮你重写 commit、合并 commit、撰写更好的 commit message（Simon 承认模型写的 commit message 往往比他自己的更好），甚至从大仓库中提取代码到新仓库并保留历史。</p>
+<p><strong>我的解读</strong>：这是我最喜欢的章节之一，因为它解决了一个真实的痛点：知道 Git 能做某事但记不住复杂语法。智能体充当了 Git 译员——你把意图用自然语言说出来，它翻译成 <code>git reset --soft HEAD~1</code> 之类的咒语。历史重写部分的心态转变尤其深刻：把 Git 历史从「日志」重新定义为「叙事」，这意味着用智能体梳理历史不再是一种造假而是一种编辑。</p>
+</blockquote>
+<hr>
+<p>Git 是配合编程智能体工作的关键工具。将代码保存在版本控制中让我们能记录代码随时间的变更方式，并调查和撤销任何错误。所有编程智能体都精通使用 Git 的基本和高级功能。</p>
+<p>这种精通意味着我们可以更雄心勃勃地自己使用 Git。我们不需要记住怎么用 Git 做事情，但保持对什么是可能的了解意味着我们可以利用 Git 的全部能力。</p>
+<h2 id="git-基础"><a class="header" href="#git-基础">Git 基础</a></h2>
+<p>每个 Git 项目存在于一个<strong>仓库</strong>中——即一个能追踪其中文件所做变更的磁盘文件夹。这些变更记录在 <strong>commit</strong> 中——带时间戳的一个或多个文件的变更束，附有描述这些变更的 <strong>commit message</strong> 和一个记录是谁所做变更的<strong>作者</strong>。</p>
+<p>Git 支持<strong>分支</strong>，这让你可以独立地构建和实验新变更。一旦被认为就绪，分支可以通过各种方式<strong>合并</strong>回主分支。</p>
+<p>Git 仓库可以被<strong>克隆</strong>到新机器上，且该克隆包含当前文件以及变更的完整历史。这意味着开发者——或编程智能体——可以无需额外网络流量地浏览和探索历史，使历史回溯几乎是零成本的。</p>
+<p>Git 仓库可以仅存在于你自己的机器上，但 Git 设计为支持协作和备份，可以发布它们到一个<strong>远程</strong>（可以是公开或私有的）。GitHub 是最受欢迎的远程托管地，但 Git 是开源软件，允许在任何支持 Git 协议的机器或服务上托管这些远程。</p>
+<h2 id="核心概念和提示词"><a class="header" href="#核心概念和提示词">核心概念和提示词</a></h2>
+<p>编程智能体都对 Git 术语有深刻理解。以下提示词应该对所有智能体都有效：</p>
+<blockquote>
+<p>将当前文件夹初始化为 Git 仓库</p>
+</blockquote>
+<p>让智能体工作的文件夹变成一个 Git 仓库——智能体可能会运行 <code>git init</code> 命令。如果你只说「repo」智能体会假设你指的是 Git 仓库。</p>
+<blockquote>
+<p>打包我当前的更改为一个 commit</p>
+</blockquote>
+<p>创建一个新的 Git commit 来记录智能体所做的更改——通常用 <code>git commit -m "commit message"</code> 命令。</p>
+<blockquote>
+<p>将此仓库推送到 GitHub</p>
+</blockquote>
+<p>这会为 GitHub 配置你的仓库。你需要先用 <a href="https://github.com/new">github.com/new</a> 创建一个新仓库，并配置你的机器能连接 GitHub。</p>
+<blockquote>
+<p>总结我最近的 commit</p>
+</blockquote>
+<p>或「最近的更改」或「最近三个 commit」。</p>
+<p>这是启动一个新的编程智能体会话的绝佳方式。告诉智能体查看最近的更改会让它运行 <code>git log</code>，这可以瞬间将你最近工作的详情——包括修改的代码和描述它们的 commit message——装入它的上下文。</p>
+<p>以这种方式播种会话意味着你可以马上开始讨论那段代码——建议额外修复、询问它如何工作，或提议基于之前内容的下一步变更。</p>
+<blockquote>
+<p>拉取并合并最新更改</p>
+</blockquote>
+<p>在你的主分支上运行以从远程仓库拉取其他人的贡献，或在分支中运行以整合主分支上的最新变更。</p>
+<p>有多种合并方式，包括 merge、rebase、squash 或 fast-forward。如果你记不住这些的细节，没关系：</p>
+<blockquote>
+<p>用最好的方式整合最新更改</p>
+</blockquote>
+<p>智能体擅长解释不同合并策略的优缺点，且 Git 中的一切始终可以撤销，所以尝试新东西的风险很小。</p>
+<blockquote>
+<p>解决我的合并冲突，当心不要丢代码</p>
+</blockquote>
+<p>我惊人地频繁使用这个通用提示词！<a href="https://gisthost.github.io/?2aa2ee2fbd08d272528bbfc3b54a1a7d/page-001.html">这里有一个最近的例子</a>，它帮我修复了一个因合并冲突而失败 cherry-pick。</p>
+<p>你有很多种方式在 Git 中搞砸，通常是通过以合并冲突告终的 pull 或 rebase 命令，或者仅仅是因为往 Git 的暂存区添加了错的东西。</p>
+<p>解开这些曾经是使用 Git 中最困难且最耗时的部分。不再如此了！编程智能体可以应对最复杂的合并冲突，推理新代码的意图并弄清楚该保留什么以及如何组合冲突的变更。如果你的代码有自动化测试（<a href="02-working-with-coding-agents/red-green-tdd.html">你应该有</a>），智能体可以在完成合并之前确保测试通过。</p>
+<blockquote>
+<p>帮我找我丢失的代码——它曾经在过但好像丢了</p>
+</blockquote>
+<p>如果你丢了正在编写的代码但之前被 commit 过（或用 <code>git stash</code> 保存过），你的智能体很有可能帮你找回来。</p>
+<p>Git 有一个叫做 <code>reflog</code> 的机制，它通常能捕获尚未 commit 到永久分支的代码的细节。智能体可以搜索它，并搜索其他分支。</p>
+<p>只需告诉它们要找什么，看着它们深入挖掘。</p>
+<blockquote>
+<p>用 git bisect 找出是哪个 commit 引入了这个 bug，确认当前状态是坏的</p>
+</blockquote>
+<p>Git bisect 是 Git 武器库中最强大的调试工具之一，但它的学习曲线相对陡峭，经常让开发者望而却步。</p>
+<p>当你进行 bisect 操作时，你为 Git 提供某种测试条件和开始结束 commit 的范围。Git 随后执行二分查找来找到你的测试条件最早失败的 commit。</p>
+<p>这可以高效地回答「什么最早导致了这个 bug」的问题。唯一的缺点是需要用 Git bisect 可以执行的格式表达对该 bug 的测试。</p>
+<p>编程智能体可以为你处理这些样板工作。这将 Git bisect 从偶尔使用的工具升级为你任何时候对软件历史行为感到好奇都可以部署的工具。</p>
+<h2 id="重写历史"><a class="header" href="#重写历史">重写历史</a></h2>
+<p>让我们进入有趣的高级部分。</p>
+<p>Git 仓库的 commit 历史不是固定的。数据终究只是磁盘上的文件（藏在隐藏的 <code>.git/</code> 目录中），Git 本身提供了可以用来修改历史的工具。</p>
+<p>不要把 Git 历史看作实际发生了什么的永久记录——而是将其视为一个经过精心编排、描述软件项目演进的叙事。</p>
+<p>这个叙事是辅助未来开发的工具。永久记录错误和已放弃的方向有时可能有用，但仓库的作者可以对保留什么和如何最好地捕获那段历史做出编辑决策。</p>
+<p>编程智能体真的擅长使用 Git 的高级历史重写功能。</p>
+<h3 id="撤销或重写-commit"><a class="header" href="#撤销或重写-commit">撤销或重写 commit</a></h3>
+<blockquote>
+<p>撤销最近的 commit 但保留文件。还有：从最后一个 commit 中删除 file.txt</p>
+</blockquote>
+<p>commit 后后悔是很常见的——例如意识到它包含了你不想包含的文件。Git 的方法是用 <code>git reset --soft HEAD~1</code>。我从来记不住这个命令，现在我不需要记了！</p>
+<p>你还可以对 commit 进行更精细的手术——例如重写它们来移除某个文件。</p>
+<blockquote>
+<p>重写最近 commit 的 commit message 为 “…”</p>
+</blockquote>
+<p>智能体可以重写 commit message，也可以将多个 commit 合并成一个。</p>
+<p>我发现前沿模型通常在 commit message 上有很好的品味。我以前坚持自己写这些，但我已经接受它们产出的质量普遍足够好，而且往往比我写的更好。</p>
+<h3 id="从旧仓库的碎片中构建新仓库"><a class="header" href="#从旧仓库的碎片中构建新仓库">从旧仓库的碎片中构建新仓库</a></h3>
+<blockquote>
+<p>帮我从仓库中提取出 utils/ 目录到新仓库并保留完整历史</p>
+</blockquote>
+<p>我发现自己相当频繁使用的一个技巧是从更大的仓库中提取代码到新仓库，同时保持那段代码的关键历史。</p>
+<p>一个常见例子是库的提取。我可能在一个项目中构建了一些类和函数，后来意识到它们更适合作为独立的可复用代码库。</p>
+<p>这类操作过去足够复杂，以至于大多数开发者会创建一个与旧有 commit 历史脱离的新副本。我们不用再满足于此了！</p>
+<hr>
+<blockquote>
+<p>原文：<a href="https://simonwillison.net/guides/agentic-engineering-patterns/using-git-with-coding-agents/">https://simonwillison.net/guides/agentic-engineering-patterns/using-git-with-coding-agents/</a> · 翻译日期：2026-05-06</p>
+</blockquote>
+<div style="break-before: page; page-break-before: always;"></div><!-- source: https://simonwillison.net/guides/agentic-engineering-patterns/subagents/ | translated: 2026-05-06 -->
+<h1 id="子智能体"><a class="header" href="#子智能体">子智能体</a></h1>
+<blockquote>
+<p>[!ai-summary] 核心摘要</p>
+<p><strong>核心观点</strong>：LLM 受上下文窗口限制——通常上限约 100 万 token，但基准测试普遍报告 20 万 token 以下结果更好。<strong>子智能体</strong>是应对这个限制的简单而有效的方案：主智能体分派一个自身的全新副本来完成特定目标，该副本启动一个全新的上下文窗口。这节省了主智能体宝贵的顶级上下文 token。</p>
+<p>Claude Code 的 Explore 子智能体是最简单的例子——每次开始新任务时会先分派子智能体探索代码库。更高级的模式包括：<strong>并行子智能体</strong>（同时处理独立文件编辑，用更快更便宜的模型加速）、<strong>专家子智能体</strong>（代码审查、测试运行、调试——各自有定制系统提示词）。但他警告不要过度拆分成几十个专家智能体——主智能体自己也有能力做这些事，子智能体的核心价值在于保留宝贵的根上下文。</p>
+<p><strong>我的解读</strong>：子智能体模式本质上是「上下文预算管理」——它把「把所有东西塞进一个上下文」的粗暴做法替换为「按需分派专项任务消费者」。并行子智能体用便宜模型（如 Haiku）跑的提示词是一个很实际的省钱技巧。Simon 对不要过度拆分的提醒很重要：每增加一个专家子智能体都是边际收益递减的。</p>
+</blockquote>
+<hr>
+<p>LLM 受其<strong>上下文限制</strong>的约束——即它们在任一时刻能在工作内存中容纳多少 token。这个值在过去两年中即使 LLM 本身在能力上有了显著提升，也并未增长太多——它们通常上限约 1,000,000 token，而基准测试频繁报告在 200,000 token 以下的结果质量更好。</p>
+<p>精心管理上下文使其适配这些限制，对于从模型中获取出色结果至关重要。</p>
+<p><strong>子智能体</strong>为处理更大任务提供了一种简单而有效的方法，无需消耗过多编程智能体宝贵的顶级上下文 token。</p>
+<p>当编程智能体使用子智能体时，它实际上分派了自己的一个全新副本去达成指定目标，该副本拥有一个从全新提示词开始的全新上下文窗口。</p>
+<h2 id="claude-code-的-explore-子智能体"><a class="header" href="#claude-code-的-explore-子智能体">Claude Code 的 Explore 子智能体</a></h2>
+<p>Claude Code 广泛使用子智能体作为其标准工作方式的一部分。让我们以此为例来说明。</p>
+<p>任何时候你在已有仓库上开始新任务，Claude Code 首先需要探索该仓库，以了解其大致形状并找到完成任务所需的相关信息。</p>
+<p>它通过构建一个提示词并分派一个子智能体来执行该探索并返回对发现的描述。</p>
+<p>我启动了一个 Claude Code 会话，附上<a href="https://simonwillison.net/guides/agentic-engineering-patterns/linear-walkthroughs/changes/">我指南中一页的截图</a>和这个提示：</p>
+<blockquote>
+<p>Make the chapter diffs also show which characters have changed in this diff view with a darker color of red or green for the individually changed segments of text within the line</p>
+</blockquote>
+<p>Claude Code 首先运行了一个「Explore」子智能体，起始提示如下：</p>
+<blockquote>
+<p>Find the code that implements the diff view for “chapters” in this Django blog…</p>
+</blockquote>
+<p>子智能体的工作原理与任何其他工具调用类似：父智能体像分派任何其他工具一样分派它们，并等待响应。有趣的是观察模型如何以这种方式给自己写提示——它们在提示策略上通常品味不错。</p>
+<p>Explore 子智能体工作几秒钟后返回响应，包含所有父智能体开始编辑代码所需的细节。</p>
+<h2 id="并行子智能体"><a class="header" href="#并行子智能体">并行子智能体</a></h2>
+<p>Explore 子智能体是子智能体如何工作的最简单例子，父智能体在子智能体运行时暂停。这种子智能体的主要优势是它可以用全新的上下文工作，避免消耗父智能体可用 token 预算。</p>
+<p>子智能体还可以通过让父智能体<strong>同时</strong>运行多个子智能体来提供显著的性能提升，可能还要使用更快更便宜的模型（如 Claude Haiku）来加速那些任务。</p>
+<p>支持子智能体的编程智能体可以根据你的指令使用它们。试试这样的提示词：</p>
+<blockquote>
+<p><code>Use subagents to find and update all of the templates that are affected by this change.</code></p>
+</blockquote>
+<p>对于涉及编辑多个文件的任务——且这些文件互不依赖——这能提供显著的加速。</p>
+<h2 id="专家子智能体"><a class="header" href="#专家子智能体">专家子智能体</a></h2>
+<p>某些编程智能体允许子智能体以进一步定制化运行，通常以定制系统提示词或定制工具或两者兼有的形式，这让这些子智能体可以承担不同的角色。</p>
+<p>这些角色可以涵盖多种有用的专长：</p>
+<ul>
+<li><strong>代码审查</strong>智能体可以审查代码并发现 bug、功能缺陷或设计弱点</li>
+<li><strong>测试执行</strong>智能体可以运行测试。如果你的测试套件很大且输出冗长这尤其值得，因为子智能体可以向主编程智能体隐藏完整测试输出，只报告任何失败的详情</li>
+<li><strong>调试</strong>智能体可以专门调试问题，花费其 token 配额来推理代码库并运行代码片段，帮助隔离复现步骤并确定 bug 的根本原因</li>
+</ul>
+<p>虽然被诱惑把任务拆分到几十个不同的专家子智能体上，但重要的是记住子智能体的主要价值在于<strong>保留宝贵的根上下文</strong>和<strong>管理 token 密集型操作</strong>。你的根编程智能体完全有能力调试或审查自己产出的代码，只要它有足够的 token 可用。</p>
+<h2 id="官方文档"><a class="header" href="#官方文档">官方文档</a></h2>
+<p>多个流行的编程智能体支持子智能体，每家有各自的文档说明如何使用：</p>
+<ul>
+<li><a href="https://developers.openai.com/codex/subagents/">OpenAI Codex 子智能体</a></li>
+<li><a href="https://code.claude.com/docs/en/sub-agents">Claude 子智能体</a></li>
+<li><a href="https://geminicli.com/docs/core/subagents/">Gemini CLI 子智能体</a></li>
+<li><a href="https://docs.mistral.ai/mistral-vibe/agents-skills#agent-selection">Mistral Vibe 子智能体</a></li>
+<li><a href="https://opencode.ai/docs/agents/">OpenCode agents</a></li>
+<li><a href="https://code.visualstudio.com/docs/copilot/agents/subagents">VS Code 中的子智能体</a></li>
+<li><a href="https://cursor.com/docs/subagents">Cursor 子智能体</a></li>
+</ul>
+<hr>
+<blockquote>
+<p>原文：<a href="https://simonwillison.net/guides/agentic-engineering-patterns/subagents/">https://simonwillison.net/guides/agentic-engineering-patterns/subagents/</a> · 翻译日期：2026-05-06</p>
+</blockquote>
+<div style="break-before: page; page-break-before: always;"></div><!-- source: https://simonwillison.net/guides/agentic-engineering-patterns/red-green-tdd/ | translated: 2026-05-06 -->
+<h1 id="红绿-tdd"><a class="header" href="#红绿-tdd">红/绿 TDD</a></h1>
+<blockquote>
+<p>[!ai-summary] 核心摘要</p>
+<p><strong>核心观点</strong>：「Use red/green TDD」是一个简洁到令人愉悦的、能让编程智能体产出更好结果的提示词。TDD 是测试驱动开发——确保每段代码都附带验证其工作的自动化测试。最严格的形式是<strong>测试先行开发</strong>：先写自动化测试、确认它们失败、再迭代实现直到通过。</p>
+<p>这恰好非常适合编程智能体。智能体的一个显著风险是写出不能工作的代码，或写出没人会用的不必要代码。测试先行开发同时防范这两种错误，并确保一个强大的自动化测试套件来保护未来免于回归。每个好的模型都理解「red/green TDD」这个四个词的提示词远远比「用测试驱动开发，先写测试，确认测试失败，再实现让它们通过」这一长串更长的表述效率更高。</p>
+<p><strong>我的解读</strong>：这是一个出色的简洁提示词设计案例——把一整套工程方法论压缩成四个词，且模型能准确理解。红/绿 TDD 与编程智能体的契合点在于：TDD 本质上是一个「验证-反馈-迭代」循环，而智能体天然就是运行循环的。你只是把验证条件从「人眼确认没问题」替换为「测试套件确认通过」。</p>
+</blockquote>
+<hr>
+<p>「<strong>使用红/绿 TDD</strong>」是一个简洁到令人愉悦的方式来让编程智能体产出更好的结果。</p>
+<p>TDD 代表测试驱动开发。这是一种编程风格，你确保你写的每段代码都附带证明代码能工作的自动化测试。</p>
+<p>TDD 最严格的形式是测试先行开发。你先写自动化测试，确认它们失败，然后迭代实现直到测试通过。</p>
+<p>事实证明，这对编程智能体来说是<strong>绝佳</strong>的适配。编程智能体的一个显著风险是它们可能写出不能工作的代码，或构建出不需要且永远不会被使用的代码，或者两者兼有。</p>
+<p>测试先行开发帮助防范这两种常见错误，并确保一个强大的自动化测试套件来保护未来免于回归。随着项目增长，一个新变更可能破坏已有功能的可能性也在增长。全面的测试套件是最有效的保持这些功能持续工作的方式。</p>
+<p>在实现让测试通过的代码之前确认测试失败是至关重要的。如果你跳过这一步，你可能会构建一个已经能够通过的测试，从而无法真正验证你的新实现。</p>
+<p>这就是「红/绿」的含义：红阶段观察测试失败，绿阶段确认它们现在通过。</p>
+<p>每个好的模型都理解「red/green TDD」这个缩写，它代表的是更长的「使用测试驱动开发，先写测试，在实现让测试通过的变更之前确认测试失败」。</p>
+<p>示例提示词：</p>
+<blockquote>
+<p><code>Use red/green TDD to add a new feature that lets users export their data as CSV.</code></p>
+</blockquote>
+<hr>
+<blockquote>
+<p>原文：<a href="https://simonwillison.net/guides/agentic-engineering-patterns/red-green-tdd/">https://simonwillison.net/guides/agentic-engineering-patterns/red-green-tdd/</a> · 翻译日期：2026-05-06</p>
+</blockquote>
+<div style="break-before: page; page-break-before: always;"></div><!-- source: https://simonwillison.net/guides/agentic-engineering-patterns/first-run-the-tests/ | translated: 2026-05-06 -->
+<h1 id="先跑测试"><a class="header" href="#先跑测试">先跑测试</a></h1>
+<blockquote>
+<p>[!ai-summary] 核心摘要</p>
+<p><strong>核心观点</strong>：配合编程智能体工作时，自动化测试不再是可选项。旧的借口——测试耗时且需要跟着快速演进的代码库不断重写——在智能体能几分钟搞定测试的情况下已经站不住脚。测试也是帮助智能体快速理解已有代码库的绝佳工具：当你问 Claude Code 关于某个已有功能时，它很可能会去找并阅读相关的测试。</p>
+<p>Simon 每次在新仓库上启动智能体会话时，第一件事就是输入「First run the tests」或 <code>uv run pytest</code>。这四个词的提示词一石三鸟：(1) 告诉智能体有测试套件，迫使它学会怎么跑测试，让它在未来几乎必定会跑测试确认没有破坏；(2) 测试数量暗示项目规模和复杂度；(3) 将智能体置于测试思维中。与「Use red/green TDD」类似，四个词凝聚了大量已经内化于模型的软件工程纪律。</p>
+<p><strong>我的解读</strong>：这是另一个简洁提示词设计的绝佳案例。它本质上是一种「上下文播种」策略——不是滔滔不绝解释项目结构，而是让智能体通过跑测试自己发现问题。这个做法的心理层面很妙：跑完测试后智能体自然处于一种「这些测试必须一直绿着」的状态中，后续改动会更愿意写自己的测试。</p>
+</blockquote>
+<hr>
+<p>配合编程智能体工作时，自动化测试不再是可选项。</p>
+<p>过去不写测试的借口——它们耗时、需要在代码库快速演进时不断重写——在智能体能几分钟搞定测试的情况下已经站不住脚。</p>
+<p>测试对于确保 AI 生成的代码确实做了它宣称要做的事也是<strong>至关重要的</strong>。如果代码从未被执行过，它在部署到生产环境时实际能工作就纯属运气。</p>
+<p>测试还是帮助智能体快速理解已有代码库的绝佳工具。当你问 Claude Code 或类似工具关于某个已有功能时，很高概率它们会找到并阅读相关测试。</p>
+<p>智能体本来就已经偏向测试，但已有测试套件的存在几乎肯定会将智能体推动到测试它所做的所有新变更上。</p>
+<p>每当我在已有项目上启动新的智能体会话，我会首先提示以下变体：</p>
+<blockquote>
+<p><code>First run the tests</code></p>
+</blockquote>
+<p>对于我的 Python 项目，我<a href="https://til.simonwillison.net/uv/dependency-groups">设置了 <code>pyproject.toml</code></a>，这样我可以用如下提示：</p>
+<blockquote>
+<p><code>uv run pytest</code></p>
+</blockquote>
+<p>这些四个词的提示词服务多个目的：</p>
+<ol>
+<li>告诉智能体有测试套件，并迫使它弄清楚如何运行测试。这使得智能体在未来几乎肯定会跑测试以确保它没有破坏任何东西</li>
+<li>大多数测试执行工具会给智能体一个关于有多少测试的大致指示。这可以作为项目有多大、多复杂的代理指标，也暗示智能体如果想了解更多应该搜索测试本身</li>
+<li>将智能体置于测试思维中。跑完测试后它很自然地会后续扩展自己的测试</li>
+</ol>
+<p>与<a href="#红绿-tdd">「使用红/绿 TDD」</a>类似，「先跑测试」提供了一个四词提示词，凝练了大量已经内化于模型的软件工程纪律。</p>
+<hr>
+<blockquote>
+<p>原文：<a href="https://simonwillison.net/guides/agentic-engineering-patterns/first-run-the-tests/">https://simonwillison.net/guides/agentic-engineering-patterns/first-run-the-tests/</a> · 翻译日期：2026-05-06</p>
+</blockquote>
+<div style="break-before: page; page-break-before: always;"></div><!-- source: https://simonwillison.net/guides/agentic-engineering-patterns/agentic-manual-testing/ | translated: 2026-05-06 -->
+<h1 id="智能体手动测试"><a class="header" href="#智能体手动测试">智能体手动测试</a></h1>
+<blockquote>
+<p>[!ai-summary] 核心摘要</p>
+<p><strong>核心观点</strong>：编程智能体的定义性特征是它可以<strong>执行</strong>它写的代码。但自动化测试通过并不等于代码真正按预期工作——服务器可能崩溃、UI 元素可能不显示、某些细节测试没覆盖到。所以 Simon 强调：<strong>永远要手动测试</strong>——并且让智能体也参与手动测试。</p>
+<p>手法取决于代码类型：Python 库用 <code>python -c</code>、Web API 用 <code>curl</code> 探索端点、Web UI 用 Playwright 浏览器自动化。他推荐了几个工具：Vercel 的 <a href="https://github.com/vercel-labs/agent-browser">agent-browser</a>（Playwright 的 CLI 包装）、他自己的 <a href="https://github.com/simonw/rodney">Rodney</a>（Chrome DevTools Protocol）。一个巧妙的技巧是让智能体用 <a href="https://github.com/simonw/showboat">Showboat</a> 记录测试过程——通过 <code>note</code>、<code>exec</code>、<code>image</code> 命令创建一份可审计的测试文档，其中 <code>exec</code> 记录实际命令和输出，防止智能体编造结果。</p>
+<p><strong>我的解读</strong>：这一章体现了 Simon 对「可验证性」的执念——不仅代码要能跑，你还得有证据证明它跑对了。Showboat 的设计特别聪明：它不是让智能体写测试报告（那会包含幻觉风险），而是通过记录实际 shell 命令输出来创建不可篡改的审计 trail。这也是最实操的一章——每一段都有可直接复制使用的提示词。</p>
+</blockquote>
+<hr>
+<p>编程智能体的定义性特征是它可以<strong>执行它写的代码</strong>。这是让编程智能体比那些仅仅吐出代码却没有任何验证方式的 LLM 实用得多的原因。</p>
+<p><strong>永远不要假设 LLM 生成的代码能工作，直到那段代码被执行过。</strong></p>
+<p>编程智能体有能力确认它们产出的代码按预期工作，或者进一步迭代直到它达成目标。</p>
+<p>让智能体<a href="#红绿-tdd">写单元测试</a>，尤其是使用测试先行 TDD，是确保它们已经验证了自己写的代码的强大方式。</p>
+<p>但那不是唯一值得做的途径。</p>
+<p>仅仅因为代码通过了测试并不意味它按预期工作。任何用过自动化测试的人都见过这样的场景——所有测试都通过但代码本身以某种明显的方式失败——它可能崩溃服务器启动、未能显示关键 UI 元素，或遗漏了测试未能覆盖的某些细节。</p>
+<p>自动化测试无法替代<strong>手动测试</strong>。我喜欢在合入一个发布版本之前用自己的眼睛看到功能在运行。</p>
+<p>我发现让智能体也手动测试代码同样有价值，频繁揭示自动化测试没有发现的问题。</p>
+<h2 id="智能体手动测试的机制"><a class="header" href="#智能体手动测试的机制">智能体手动测试的机制</a></h2>
+<p>一个智能体应该如何「手动」测试一段代码取决于那段代码是什么。</p>
+<p>对于 Python 库，一个有用的模式是 <code>python -c "... code ..."</code>。你可以把一段 Python 代码字符串（或多行字符串）直接传给 Python 解释器，包括导入其他模块的代码。</p>
+<p>编程智能体都熟悉这个技巧，有时会不经提示就使用。但提醒它们用 <code>python -c</code> 测试通常也很有效：</p>
+<blockquote>
+<p><code>Before you finish, test the new feature works using python -c</code></p>
+</blockquote>
+<p>其他语言可能有类似机制。如果没有，智能体写一个演示文件然后编译运行也很快。我有时鼓励它们用 <code>/tmp</code> 来避免文件后续被意外 commit 到仓库。</p>
+<p>我的许多项目涉及构建带 JSON API 的 Web 应用。对这些我告诉智能体用 <code>curl</code> 来测试：</p>
+<blockquote>
+<p><code>Start the server in the background, then run some curl requests against it to explore the API you have built.</code></p>
+</blockquote>
+<p>告诉智能体「探索」通常会导致它尝试新 API 的多种不同方面，这能快速覆盖大量场景。</p>
+<p>如果智能体通过手动测试发现有什么不工作的，我喜欢告诉它用红/绿 TDD 修复。这确保新场景最终被永久自动化测试覆盖。</p>
+<h2 id="用浏览器自动化处理-web-ui"><a class="header" href="#用浏览器自动化处理-web-ui">用浏览器自动化处理 Web UI</a></h2>
+<p>如果项目涉及交互式 Web UI，有一套手动测试流程就变得更有价值。</p>
+<p>历史上从代码测试这些很难，但过去十年在自动化真实浏览器的系统方面取得了显著进步。对一个应用运行真实的 Chrome 或 Firefox 或 Safari 浏览器可以揭示出在真实场景中的各种有趣问题。</p>
+<p>编程智能体极其擅长使用这些工具。</p>
+<p>今天最强大的是 <strong><a href="https://playwright.dev/">Playwright</a></strong>，一个由 Microsoft 开发的开源库。Playwright 提供支持多种流行编程语言的完整功能 API，可以自动化任何流行的浏览器引擎。</p>
+<p>简单地告诉你的智能体「用 Playwright 测试它」可能就够了。</p>
+<p>编程智能体和专门的 CLI 配合得特别好。Vercel 的 <a href="https://github.com/vercel-labs/agent-browser">agent-browser</a> 是一个全面的 Playwright CLI 包装，专门为编程智能体使用而设计。</p>
+<p>我自己的项目 <a href="https://github.com/simonw/rodney">Rodney</a> 服务于类似目的，但使用 Chrome DevTools Protocol 直接控制 Chrome 实例。</p>
+<p>这是我用来测试东西的示例提示词：</p>
+<blockquote>
+<p><code>Use uvx rodney --help to learn how to use Rodney, then use it to manually test my web application. Don't just test the happy path - try weird inputs and edge cases. Look at the screenshots you take to check for visual problems.</code></p>
+</blockquote>
+<p>这个提示词中有三个技巧：</p>
+<ul>
+<li>「use <code>uvx rodney --help</code>」让智能体通过 <a href="https://docs.astral.sh/uv/guides/tools/">uvx</a> 包管理工具运行 <code>rodney --help</code>，首次调用会自动安装 Rodney</li>
+<li><code>rodney --help</code> 命令专门设计用来给智能体提供理解和用该工具所需的一切。这里是<a href="https://github.com/simonw/rodney/blob/main/help.txt">帮助文本</a></li>
+<li>「look at screenshots」暗示智能体应该使用 <code>rodney screenshot</code> 命令，并提醒它可以用自己的视觉能力来分析生成的图像文件以评估页面的视觉外观</li>
+</ul>
+<p>Rodney 和类似工具提供广泛的能力，从在加载的网站上运行 JavaScript 到滚动、点击、输入，甚至读取页面的无障碍树。</p>
+<p>与其他形式的手动测试一样，通过浏览器自动化发现并修复的问题随后也可以添加到永久自动化测试中。许多开发者过去避免太多浏览器自动化测试，因为它们的公认不稳定性——页面 HTML 最小的调整就可能导致令人沮丧的测试断裂潮。让编程智能体长期维护这些测试大大减少了在 Web 界面设计变更时保持它们更新的摩擦。</p>
+<h2 id="让它们用-showboat-做笔记"><a class="header" href="#让它们用-showboat-做笔记">让它们用 Showboat 做笔记</a></h2>
+<p>让智能体手动测试代码可以捕获额外问题，但也可以用来创建有助于文档化代码并展示其被如何测试的工件。</p>
+<p>我对让智能体<strong>展示它们的工作</strong>这一挑战很着迷。能够看到演示或文档化的实验，是确认智能体全面解决了所给挑战的非常有用的方式。</p>
+<p>我构建了 <a href="https://github.com/simonw/showboat">Showboat</a> 来辅助构建捕获智能体手动测试流程的文档。</p>
+<p>这是我频繁使用的提示词：</p>
+<blockquote>
+<p><code>Use uvx showboat --help, then use Showboat to document the work you do in this session</code></p>
+</blockquote>
+<p>和上面 Rodney 一样，<code>showboat --help</code> 命令教智能体 Showboat 是什么以及如何使用。这里是<a href="https://github.com/simonw/showboat/blob/main/help.txt">完整帮助文本</a>。</p>
+<p>Showboat 的三个关键命令是 <code>note</code>、<code>exec</code> 和 <code>image</code>。</p>
+<p><code>note</code> 向 Showboat 文档追加一条 Markdown 笔记。<code>exec</code> 记录一条命令，然后运行该命令并记录其输出。<code>image</code> 向文档添加图像——对用 Rodney 截取的 Web 应用屏幕截图很有用。</p>
+<p><code>exec</code> 命令是三者中最重要的，因为它捕获命令及结果输出。这向你展示了智能体做了什么以及结果是什么，并被设计用来阻止智能体作弊——把它希望发生了什么写进文档。</p>
+<p>我发现 Showboat 模式在文档化我的智能体会话中取得的工作上极其奏效。我期待看到类似的模式在更广泛的工具中被采用。</p>
+<hr>
+<blockquote>
+<p>原文：<a href="https://simonwillison.net/guides/agentic-engineering-patterns/agentic-manual-testing/">https://simonwillison.net/guides/agentic-engineering-patterns/agentic-manual-testing/</a> · 翻译日期：2026-05-06</p>
+</blockquote>
+<div style="break-before: page; page-break-before: always;"></div><!-- source: https://simonwillison.net/guides/agentic-engineering-patterns/linear-walkthroughs/ | translated: 2026-05-06 -->
+<h1 id="线性走读"><a class="header" href="#线性走读">线性走读</a></h1>
+<blockquote>
+<p>[!ai-summary] 核心摘要</p>
+<p><strong>核心观点</strong>：有时你需要一个编程智能体对代码库做结构化走读——可能是别人的代码你需要快速上手，可能是你自己的代码你忘了细节，也可能是你氛围编程了一整个东西需要理解它到底怎么工作。Simon 以他用 SwiftUI 做的 slide 演示应用 Present 为例：他完全是通过提示词将整个应用聊出来的，对代码怎么工作一无所知。于是他启动 Claude Code，指向仓库，用 Showboat 生成了一份 walkthrough 文档。</p>
+<p>关键提示词技巧：用 <code>showboat note</code> 添加 Markdown、用 <code>showboat exec</code> 执行命令并记录结果——特别强调用 sed/grep/cat 等命令来嵌入代码片段，而非让模型手动复制代码（避免幻觉）。最终产出的 walkthrough 逐文件解释所有六个 <code>.swift</code> 文件，Simon 从中学到了 SwiftUI 的很多知识。</p>
+<p><strong>我的解读</strong>：这一章和交互式讲解那章加起来，是 Simon 对「认知债务」问题的回答。氛围编程降低了代码生产的认知成本，但代码存在的认知成本（你必须能理解它才能修改它）仍然不变。线性走读本质上是「让智能体替你读代码然后教给你」的模式——不是消除认知负担，而是把读代码的劳动转移给了智能体。</p>
+</blockquote>
+<hr>
+<p>有时让编程智能体给你做代码库的结构化走读是很有用的。</p>
+<p>也许是别人的代码你需要快速上手，也许是自己的代码你忘了细节，也可能是你氛围编程了整件事需要理解它实际怎么工作。</p>
+<p>前沿模型配合正确的智能体适配器可以构建详细的走读来帮你理解代码如何工作。</p>
+<h2 id="用-showboat-和-present-的例子"><a class="header" href="#用-showboat-和-present-的例子">用 Showboat 和 Present 的例子</a></h2>
+<p>我最近用 Claude Code 和 Opus 4.6 在我的 Mac 上<a href="https://simonwillison.net/2026/Feb/25/present/">氛围编程了一个 SwiftUI 幻灯片演示应用</a>。</p>
+<p>当时我在做关于 2025 年 11 月到 2026 年 2 月前沿模型进展的演讲，我喜欢在我的演讲中包含至少一个噱头（一个 <a href="https://simonwillison.net/2019/Dec/10/better-presentations/">STAR 时刻</a>——观众会永远记住的东西）。这次我决定噱头是在演示结尾揭示：这个幻灯片机制本身就是氛围编程能做到什么的例子。</p>
+<p>我把代码发布到 <a href="https://github.com/simonw/present">GitHub</a>，然后意识到我对它实际怎么工作一无所知——我是通过提示词把整件事<a href="https://gisthost.github.io/?bfbc338977ceb71e298e4d4d5ac7d63c">聊出来的</a>，完全没有关注它写出的代码。</p>
+<p>于是我启动了一个新的 Claude Code for web 实例，指向我的仓库，并提示：</p>
+<blockquote>
+<p><code>Use uvx showboat --help and use Showboat to write a linear walkthrough of this codebase. Include details about what each file does, how each method and struct works and how everything fits together. Use sed or grep or cat or whatever you need to include snippets of code you are talking about.</code></p>
+</blockquote>
+<p><a href="https://github.com/simonw/showboat">Showboat</a> 是我构建的用来帮助编程智能体编写展示其工作结果文档的工具。你可以在这里看 <a href="https://github.com/simonw/showboat/blob/main/help.txt">showboat –help 输出</a>，它被设计用来给模型提供使用该工具所需的一切。</p>
+<p><code>showboat note</code> 命令向文档添加 Markdown。<code>showboat exec</code> 命令接受一个 shell 命令，执行它，然后把命令和输出都添加到文档中。</p>
+<p>通过告诉它「用 sed 或 grep 或 cat 或任何你需要的来包含你正在讨论的代码片段」，我确保 Claude Code 不会手动复制代码片段到文档中，因为这会引入幻觉或错误的风险。</p>
+<p>这极其奏效。这是 <a href="https://github.com/simonw/present/blob/main/walkthrough.md">Claude Code 用 Showboat 创建的文档</a>，它详细讲解了所有六个 <code>.swift</code> 文件，提供了清晰且可操作的关于代码如何工作的解释。</p>
+<p>仅仅通过阅读这份文档，我就学到了很多关于 SwiftUI 应用的结构和 Swift 语言本身的一些扎实细节。</p>
+<p>如果你担心 LLM 可能降低你学习新技能的速度，我强烈建议采用像这样的模式。即使是一个约 40 分钟的氛围编程玩具项目也能变成探索新生态并学到一些有趣技巧的机会。</p>
+<hr>
+<blockquote>
+<p>原文：<a href="https://simonwillison.net/guides/agentic-engineering-patterns/linear-walkthroughs/">https://simonwillison.net/guides/agentic-engineering-patterns/linear-walkthroughs/</a> · 翻译日期：2026-05-06</p>
+</blockquote>
+<div style="break-before: page; page-break-before: always;"></div><!-- source: https://simonwillison.net/guides/agentic-engineering-patterns/interactive-explanations/ | translated: 2026-05-06 -->
+<h1 id="交互式讲解"><a class="header" href="#交互式讲解">交互式讲解</a></h1>
+<blockquote>
+<p>[!ai-summary] 核心摘要</p>
+<p><strong>核心观点</strong>：当我们不懂智能体写的代码如何工作时，我们承担了<strong>认知债务</strong>。对于简单代码（如数据库查询+JSON 输出）这不重要，但如果应用核心变成了黑箱，我们将无法自信地推理它，规划和实现新功能会更难，最终像累积的技术债务一样拖慢进度。</p>
+<p>Simon 最喜欢的偿还认知债务的方式是构建<strong>交互式讲解</strong>。他以词云算法为例：他让 Claude Code 做了异步研究项目，产出了一个 Rust CLI 词云工具和报告，但报告说「使用阿基米德螺旋布局」对他毫无帮助。于是他先要了<a href="#线性走读">线性走读</a>，理解了代码结构但直觉上仍不懂算法。接着他要求一个<strong>动画讲解</strong>——Claude Opus 4.6 制作了一个逐步展示每个词如何通过螺旋碰撞检测找到位置的动画。看完后他豁然开朗。</p>
+<p><strong>我的解读</strong>：这是整本指南最具教学法洞察的一章。静态文本解释不了的东西（算法运行过程），动画可以。而好的编程智能体能把代码翻译成动画。这揭示了一个更深层的模式：智能体不仅帮你写代码，它还能当你的私人老师——用你最容易理解的方式解释它写了什么。对自学新领域的人来说这是革命性的。</p>
+</blockquote>
+<hr>
+<p>当我们不清楚智能体写的代码是如何工作的，我们就承担了<strong>认知债务</strong>。</p>
+<p>对很多事情来说这没关系：如果代码从数据库拉取数据并以 JSON 输出，实现细节很可能足够简单以至于我们不需要关心。我们可以试用新功能并做出一个非常合理的关于它如何工作的猜测，然后快速扫一遍代码确认。</p>
+<p>但很多时候细节确实重要。如果应用核心变成了我们不真正理解的黑箱，我们将无法自信地推理它，这使得规划新功能更难，并最终以与累积的技术债务相同的方式拖慢进度。</p>
+<p>我们如何偿还认知债务？通过提升我们对代码如何工作的理解。</p>
+<p>我最喜欢的方式之一是构建<strong>交互式讲解</strong>。</p>
+<h2 id="理解词云"><a class="header" href="#理解词云">理解词云</a></h2>
+<p>在 <a href="https://minimaxir.com/2026/02/ai-agent-coding/">An AI agent coding skeptic tries AI agent coding, in excessive detail</a> 中，Max Woolf 提到用提示词 <code>Create a Rust app that can create "word cloud" data visualizations given a long input text</code> 来测试 LLM 的 Rust 能力。</p>
+<p>这激发了我想象力：我一直想知道词云是如何工作的，于是我启动了一个<a href="https://simonwillison.net/2025/Nov/6/async-code-research/">异步研究项目</a>来探索这个想法——<a href="https://github.com/simonw/research/pull/91#issue-4002426963">初始提示词在这里</a>，<a href="https://github.com/simonw/research/tree/main/rust-wordcloud">代码和报告在这里</a>。</p>
+<p>这极其奏效：Claude Code for web 为我构建了一个能产生如下图像的 Rust CLI 工具：</p>
+<p><img src="https://raw.githubusercontent.com/simonw/research/refs/heads/main/rust-wordcloud/wordcloud.png" alt="一个词云，很多词，不同颜色和大小，较大的词在中间"></p>
+<p>但它究竟是怎么工作的？</p>
+<p>Claude 的报告说它使用「<strong>阿基米德螺旋布局</strong>并每个词使用随机角偏移来获得自然外观的布局」。这对我的理解没有任何帮助！</p>
+<p>我请求了一份代码库的<a href="#线性走读">线性走读</a>，这帮我更详细地理解了 Rust 代码——这里是<a href="https://github.com/simonw/research/blob/main/rust-wordcloud/walkthrough.md">那份走读</a>（和<a href="https://github.com/simonw/research/commit/2cb8c62477173ef6a4c2e274be9f712734df6126">提示词</a>）。这帮我理解了 Rust 代码的结构，但我仍然对「阿基米德螺旋布局」部分没有直观理解。</p>
+<p>于是我要求一个<strong>动画讲解</strong>。我通过粘贴那个 <code>walkthrough.md</code> 文档链接到 Claude Code 会话中，并附上：</p>
+<blockquote>
+<p><code>Build an interactive animated explanation of how the word cloud algorithm places words. Start with a blank canvas and show each word being added one at a time, with a highlight showing the attempted positions and how collision detection works.</code></p>
+</blockquote>
+<p>你可以<a href="https://tools.simonwillison.net/animated-word-cloud">在这里玩结果</a>。这里是一个动画 GIF 演示：</p>
+<p><img src="https://static.simonwillison.net/static/2026/animated-word-cloud-demo.gif" alt="词一个接一个出现在词云上，小方框显示算法尝试在哪里放置它们——如果那些方框与已有词重叠，它再试一次"></p>
+<p>这是用的 Claude Opus 4.6，事实证明它在构建讲解性动画方面有相当好的品味。</p>
+<p>如果你仔细看那个动画，你可以看到对于每个词，它尝试通过显示一个方框把它放在页面的某个位置，如果该方框与已有词交叉就检测到。如果是这样，它继续尝试找一个好位置，从中心向外螺旋移动。</p>
+<p>我发现这个动画确实帮助我理解了算法为什么这样工作。</p>
+<p>长期以来我一直是动画和交互界面帮助解释不同概念的粉丝。一个优秀的编程智能体可以按需制作这些来解释代码——它自己的代码或其他人的代码。</p>
+<hr>
+<blockquote>
+<p>原文：<a href="https://simonwillison.net/guides/agentic-engineering-patterns/interactive-explanations/">https://simonwillison.net/guides/agentic-engineering-patterns/interactive-explanations/</a> · 翻译日期：2026-05-06</p>
+</blockquote>
+<div style="break-before: page; page-break-before: always;"></div><!-- source: https://simonwillison.net/guides/agentic-engineering-patterns/gif-optimization/ | translated: 2026-05-06 -->
+<h1 id="用-webassembly-和-gifsicle-做-gif-优化"><a class="header" href="#用-webassembly-和-gifsicle-做-gif-优化">用 WebAssembly 和 Gifsicle 做 GIF 优化</a></h1>
+<blockquote>
+<p>[!ai-summary] 核心摘要</p>
+<p><strong>核心观点</strong>：这是一个完整的、带注释的提示词案例研究，展示 Simon 如何通过一个提示词让 Claude Code 把一个 C 语言写的 GIF 优化工具 Gifsicle 编译成 WebAssembly，并构建一个完整的浏览器端 GIF 优化工具。他逐段解析了自己的提示词：</p>
+<ul>
+<li>只给文件名 <code>gif-optimizer.html</code> 就够——Claude 扫描仓库后能推断出模式</li>
+<li>「Compile gifsicle to WASM」包含大量隐含知识，但 Claude 对 Gifsicle 的熟识和在 WASM 编译上的反复试错能力让它值回票价</li>
+<li>拖放 UI 虽然不难，但手动做需要额外时间，用提示词几乎是免费的</li>
+<li>无需指定具体压缩设置——Claude 的品味足够好</li>
+<li>「Tweak these settings」链接是一个笨拙但意图清晰的追加</li>
+<li>最关键的是附带测试能力：用 <code>rodney --help</code> 让智能体自动测试产出的 Web 页面</li>
+</ul>
+<p>他还展示了追加提示词：编译脚本放适当子目录、git diff 打补丁而非整个源码、确保 WASM 文件被 commit、页脚标注原作者致谢。</p>
+<p><strong>我的解读</strong>：这是 Simon Willison 式智能体编程的精髓展示——提示词不需要完美无缺，只要意图清晰、附带验证方式即可。特别值得注意的点：(1) 他在 iPhone 上敲的提示词，语法并不优美但 Claude 能理解意图；(2) 他一边看智能体工作一边追加新想法；(3) 善意习惯——记得给开源原作者署名。这三个细节比任何 prompt engineering 技巧都更实用。</p>
+</blockquote>
+<hr>
+<p>我喜欢在我的在线写作中加入动画 GIF 演示，通常用 <a href="https://www.cockos.com/licecap/">LICEcap</a> 录制。在<a href="05-annotated-prompts/interactive-explanations.html">交互式讲解</a>一章中有一个例子。</p>
+<p>这些 GIF 可能相当大。我试过几个优化 GIF 文件大小的工具，我最喜欢的是 Eddie Kohler 的 <a href="https://github.com/kohler/gifsicle">Gifsicle</a>。它通过识别帧中未改变的区域并只存储差异来压缩 GIF，还可以选择减少 GIF 调色板或应用有损压缩来进一步减小文件大小。</p>
+<p>Gifsicle 是用 C 写的，默认接口是命令行工具。我想要一个 Web 界面，这样我可以在浏览器中访问它并视觉预览和比较不同设置。</p>
+<p>我从 iPhone 上（用 Claude iPhone 应用）向我的 <a href="https://github.com/simonw/tools">simonw/tools</a> 仓库对 Claude Code for web 提示如下：</p>
+<blockquote>
+<p><code>gif-optimizer.html</code></p>
+<p><code>Compile gifsicle to WASM, then build a web page that lets you open or drag-drop an animated GIF onto it and it then shows you that GIF compressed using gifsicle with a number of different settings, each preview with the size and a download button</code></p>
+<p><code>Also include controls for the gifsicle options for manual use - each preview has a "tweak these settings" link which sets those manual settings to the ones used for that preview so the user can customize them further</code></p>
+<p><code>Run "uvx rodney --help" and use that tool to test your work - use this GIF for testing https://static.simonwillison.net/static/2026/animated-word-cloud-demo.gif</code></p>
+</blockquote>
+<p>这里是<a href="https://tools.simonwillison.net/gif-optimizer">它构建的结果</a>，外加一个我用该工具优化的动画 GIF 演示：</p>
+<p><img src="https://static.simonwillison.net/static/2026/demo2-32-colors-lossy.gif" alt="动画。我放上去一个 GIF，工具用不同设置生成了一系列优化版本。我最终选择其中一个的「Tweak settings」，到底部调整滑块并下载"></p>
+<p>让我们逐段解读这个提示词。</p>
+<h3 id="gif-optimizerhtml"><a class="header" href="#gif-optimizerhtml"><code>gif-optimizer.html</code></a></h3>
+<p>第一行仅仅是告诉它我要创建的文件名。只有文件名就足够了——我知道当 Claude 在仓库上运行 “ls” 时，它会理解每个文件都是不同的工具。</p>
+<p>我的 <a href="https://github.com/simonw/tools">simonw/tools</a> 仓库目前没有 <code>CLAUDE.md</code> 或 <code>AGENTS.md</code> 文件。我发现智能体仅仅通过扫描现有文件树并查看已有文件中的相关代码就能足够多地理解仓库的要旨。</p>
+<h3 id="compile-gifsicle-to-wasm-then-build-a-web-page"><a class="header" href="#compile-gifsicle-to-wasm-then-build-a-web-page"><code>Compile gifsicle to WASM, then build a web page...</code></a></h3>
+<p>我在这里对 Claude 现有知识做了很多假设，全部得到了回报。</p>
+<p>Gifsicle 接近 30 年历史了，是一个被广泛使用的软件——我有信心只提名字 Claude 就能找到代码。</p>
+<p>「<code>Compile gifsicle to WASM</code>」承载了大量工作量。</p>
+<p>WASM 是 <a href="https://webassembly.org/">WebAssembly</a> 的缩写，这项技术让浏览器可以在沙箱中安全地运行编译后的代码。</p>
+<p>将像 Gifsicle 这样的项目编译为 WASM 不是一件简单的事，涉及通常使用 <a href="https://emscripten.org/">Emscripten</a> 项目的复杂工具链。让一切正常工作通常需要大量试错。</p>
+<p>编程智能体在试错上天资卓越！它们通常能蛮力闯出解决方案，而我在第五个不可理解的编译错误时可能就已经放弃了。</p>
+<p>我之前见过 Claude Code 多次搞定 WASM 构建，所以相当确信这会成功。</p>
+<h3 id="then-build-a-web-page-that-lets-you-open-or-drag-drop-an-animated-gif-onto-it"><a class="header" href="#then-build-a-web-page-that-lets-you-open-or-drag-drop-an-animated-gif-onto-it"><code>then build a web page that lets you open or drag-drop an animated GIF onto it...</code></a></h3>
+<p>描述了我在许多其他工具中用过的模式。</p>
+<p>HTML 文件上传对选择文件来说是没问题的，但更好的 UI——尤其在桌面上——是允许用户将文件拖放到页面上的醒目放置区。</p>
+<p>设置这需要一些 JavaScript 来处理事件和一些 CSS 做放置区。这不复杂，但手动做需要足够多额外工作以至于我平时可能不会加。用提示词它几乎就是免费的。</p>
+<p>这是最终 UI——受到 Claude 浏览了我已有的 <a href="https://tools.simonwillison.net/image-resize-quality">image-resize-quality</a> 工具的影响。</p>
+<p>我没要求 GIF URL 输入，也不太喜欢它，因为它只能对来自具有开放 CORS 头的 GIF URL 工作。我将来某次更新可能会删掉它。</p>
+<h3 id="then-shows-you-that-gif-compressed-using-gifsicle-with-a-number-of-different-settings"><a class="header" href="#then-shows-you-that-gif-compressed-using-gifsicle-with-a-number-of-different-settings"><code>then shows you that GIF compressed using gifsicle with a number of different settings...</code></a></h3>
+<p>描述应用的关键功能。</p>
+<p>我没费心定义我想要的设置集合——以我的经验 Claude 在挑选这些方面有足够好的品味，我们可以随时在它的第一猜测不行时修改。</p>
+<p>显示大小很重要，因为这整件事都是关于优化文件大小。</p>
+<p>我从过去经验中知道要一个「download button」能得到一个按钮，其 HTML 和 JavaScript 机制设置正确，点击它就会触发文件保存对话框，这比需要右击保存的体验好多了。</p>
+<h3 id="also-include-controls-for-the-gifsicle-options-for-manual-use"><a class="header" href="#also-include-controls-for-the-gifsicle-options-for-manual-use"><code>Also include controls for the gifsicle options for manual use...</code></a></h3>
+<p>这是一个相当笨拙的提示词——我终究是在手机上打的——但它足够好地表达了我的意图，让 Claude 构建出了我想要的。</p>
+<p>每个图片都有一个「Tweak these settings」按钮，点击时更新这组手动设置和滑块。</p>
+<h3 id="run-uvx-rodney---help-and-use-that-tool-to-test-your-work"><a class="header" href="#run-uvx-rodney---help-and-use-that-tool-to-test-your-work"><code>Run "uvx rodney --help" and use that tool to test your work...</code></a></h3>
+<p>如果你确保编程智能体在工作期间有能力测试自己的代码，它们的效果会好得多。</p>
+<p>测试 Web 界面的方式有很多——<a href="https://playwright.dev/">Playwright</a>、<a href="https://www.selenium.dev/">Selenium</a> 和 <a href="https://agent-browser.dev/">agent-browser</a> 是三种稳妥的选择。</p>
+<p><a href="https://github.com/simonw/rodney">Rodney</a> 是我自己构建的浏览器自动化工具，安装快，其 <code>--help</code> 输出被设计用来教会智能体使用该工具所需的一切。</p>
+<p>这运行得很好——在<a href="https://claude.ai/code/session_01C8JpE3yQpwHfBCFni4ZUc4">会话记录</a>中你可以看到 Claude 使用 Rodney 并修复它发现的小 bug，例如：</p>
+<blockquote>
+<p><code>The CSS display: none is winning over the inline style reset. I need to set display: 'block' explicitly.</code></p>
+</blockquote>
+<h2 id="追加提示词"><a class="header" href="#追加提示词">追加提示词</a></h2>
+<p>当我使用 Claude Code 时，我通常会关注它在做什么以便在它还在运行中就可以重定向它。我也经常在工作时想到新想法，然后注入队列。</p>
+<blockquote>
+<p><code>Include the build script and diff against original gifsicle code in the commit in an appropriate subdirectory</code></p>
+</blockquote>
+<p>我是在注意到它花了很多精力弄清楚如何让 Gifsicle 跟 WebAssembly 一起工作时追加的这个——包括给原始源代码打补丁。这里是它加到仓库的<a href="https://github.com/simonw/tools/blob/main/lib/gifsicle/gifsicle-wasm.patch">补丁</a>和<a href="https://github.com/simonw/tools/blob/main/lib/gifsicle/build.sh">构建脚本</a>。</p>
+<p>我知道仓库里面已经有支持文件放哪里的模式，但我不记得是什么模式。说「in an appropriate subdirectory」足以让 Claude 把它放对——它找到并使用了已有的 <a href="https://github.com/simonw/tools/tree/main/lib">lib/ 目录</a>。</p>
+<blockquote>
+<p><code>You should include the wasm bundle</code></p>
+</blockquote>
+<p>这可能不必要，但我想绝对确保编译好的 WASM 文件（结果是 <a href="https://github.com/simonw/tools/blob/main/lib/gifsicle/gifsicle.wasm">233KB</a>）被提交到仓库。我通过 GitHub Pages 在 <a href="https://tools.simonwillison.net">tools.simonwillison.net</a> 对外提供 <code>simonw/tools</code>，我希望它不需要本地构建就能工作。</p>
+<blockquote>
+<p><code>Make sure the HTML page credits gifsicle and links to the repo</code></p>
+</blockquote>
+<p>这仅仅是礼貌！我经常围绕别人的开源项目构建 WebAssembly 包装，我喜欢确保他们在最终页面上获得署名。Claude 在工具页脚加上了：</p>
+<blockquote>
+<p>Built with <a href="https://github.com/kohler/gifsicle">gifsicle</a> by Eddie Kohler, compiled to WebAssembly. gifsicle is released under the GNU General Public License, version 2.</p>
+</blockquote>
+<hr>
+<blockquote>
+<p>原文：<a href="https://simonwillison.net/guides/agentic-engineering-patterns/gif-optimization/">https://simonwillison.net/guides/agentic-engineering-patterns/gif-optimization/</a> · 翻译日期：2026-05-06</p>
+</blockquote>
+<div style="break-before: page; page-break-before: always;"></div><!-- source: https://simonwillison.net/guides/agentic-engineering-patterns/adding-a-new-content-type/ | translated: 2026-05-06 -->
+<h1 id="给我的博客到邮件工具添加新内容类型"><a class="header" href="#给我的博客到邮件工具添加新内容类型">给我的博客到邮件工具添加新内容类型</a></h1>
+<blockquote>
+<p>[!ai-summary] 核心摘要</p>
+<p><strong>核心观点</strong>：第二个带注释的提示词案例——Simon 用一段简短提示让 Claude Code 为他的 blog-to-newsletter 工具添加一种叫「beats」的新内容类型。提示词不到 150 词，但做到了：</p>
+<ul>
+<li>让 Claude 克隆他的博客代码仓库到 <code>/tmp</code> 作为参考（无需手写 API 说明）</li>
+<li>引用已有实现（Atom feed）来让 Claude 理解过滤逻辑</li>
+<li>附带验证机制：启动本地服务器、用 Rodney 浏览器自动化测试、和博客首页对比</li>
+</ul>
+<p>Claude 产出的结果完美无误：新增 SQL UNION 查询过滤草稿 beat、做了 beat_type 到显示名称的映射。Simon 用这个案例说明：让智能体拿另一个代码库当参考，是用最少补充信息传达复杂概念的强大捷径。</p>
+<p><strong>我的解读</strong>：两个带注释提示词案例放在一起对比很有趣。GIF 优化的提示词又臭又长（他在 iPhone 上打的），这个则精炼到极致。前者的复杂是因为任务复杂（编译 C 到 WASM），后者的简洁是因为任务概念清晰且有现成参考实现。这两个案例展示了一条核心原理：提示词的复杂度应该匹配任务的模糊度，而非任务的规模。</p>
+</blockquote>
+<hr>
+<p>这是一个示例：一个看起来简短的提示词，在一次执行中做了相当多的工作。</p>
+<p>先来点背景。我大约每周发一次<a href="https://simonw.substack.com/">免费 Substack 邮件</a>，内容是从我的博客复制粘贴的。我实际上是拿 Substack 作为一个轻量级方式让人们通过邮件订阅我的博客。</p>
+<p>我用我的 <a href="https://tools.simonwillison.net/blog-to-newsletter">blog-to-newsletter</a> 工具生成邮件，这是一个 HTML + JavaScript 应用，从<a href="https://datasette.simonwillison.net/">这个 Datasette 实例</a>获取我最新的内容并格式化为富文本 HTML，我可以复制到剪贴板然后粘贴进 Substack 编辑器。这里有<a href="https://simonwillison.net/2023/Apr/4/substack-observable/">它是如何工作的详细解释</a>。</p>
+<p>我最近给我的博客<a href="https://simonwillison.net/2026/Feb/20/beats/">添加了一种新内容类型</a>，用于捕获我在其他地方发布的内容，我称之为「beats」。这些包括我开源项目的发布、我构建的新工具、我参观过的博物馆（来自 <a href="https://www.niche-museums.com/">niche-museums.com</a>）以及其他外部内容。</p>
+<p>我想在生成的邮件中也包含这些。以下是我对托管 <code>blog-to-newsletter</code> 工具的 <a href="https://github.com/simonw/tools">simonw/tools</a> 仓库运行的提示词，使用的是 <a href="https://code.claude.com/docs/en/claude-code-on-the-web">Claude Code on the web</a>：</p>
+<blockquote>
+<p><code>Clone simonw/simonwillisonblog from github to /tmp for reference</code></p>
+<p><code>Update blog-to-newsletter.html to include beats that have descriptions - similar to how the Atom everything feed on the blog works</code></p>
+<p><code>Run it with python -m http.server and use uvx rodney --help to test it - compare what shows up in the newsletter with what's on the homepage of https://simonwillison.net</code></p>
+</blockquote>
+<p>这让 Claude 做出了<a href="https://github.com/simonw/tools/pull/268">我需要的精确方案</a>。让我们拆解这个提示词。</p>
+<h3 id="clone-simonwsimonwillisonblog-from-github-to-tmp-for-reference"><a class="header" href="#clone-simonwsimonwillisonblog-from-github-to-tmp-for-reference"><code>Clone simonw/simonwillisonblog from github to /tmp for reference</code></a></h3>
+<p>我大量使用这个模式。编程智能体可以从 GitHub 克隆代码，解释一个问题的最佳方式往往是让它们查看相关代码。通过告诉它们克隆到 <code>/tmp</code>，我确保它们后续不会意外把那段参考代码包含到自己 commit 里。</p>
+<p><a href="https://github.com/simonw/simonwillisonblog">simonw/simonwillisonblog</a> 仓库包含我用 Django 驱动的 <a href="https://simonwillison.net/">simonwillison.net</a> 博客的源代码。这包括我新的「beats」功能的逻辑和数据库 schema。</p>
+<h3 id="update-blog-to-newsletterhtml-to-include-beats-that-have-descriptions"><a class="header" href="#update-blog-to-newsletterhtml-to-include-beats-that-have-descriptions"><code>Update blog-to-newsletter.html to include beats that have descriptions...</code></a></h3>
+<p>引用 <code>blog-to-newsletter.html</code> 是告诉 Claude 它应该修改 <code>simonw/tools</code> 仓库中 200+ 个 HTML 应用中的哪一个。</p>
+<p>Beats 是从多个来源自动导入的。它们通常不是很值得注意——我某个小开源项目的一个小版本号修复 bug，例如。</p>
+<p>我的博客包括一个方式，我可以为任意 beat 添加额外描述，这提供额外评论但也标记该 beat 比我没以某种方式注释过的那些更有意思。</p>
+<p>我已经用这个区分来决定哪些 beat 最终进入我网站的 <a href="https://simonwillison.net/about/#atom">Atom feed</a>。告诉 Claude 模仿那个省得我额外描述逻辑细节。</p>
+<h3 id="run-it-with-python--m-httpserver"><a class="header" href="#run-it-with-python--m-httpserver"><code>Run it with python -m http.server...</code></a></h3>
+<p>如果你让编程智能体有某种可以测试自己工作的验证机制，它们总是表现更好。</p>
+<p>在这个案例中我想要 Claude Code 积极验证它对我的工具做出的修改是否正确获取并显示了最新数据。</p>
+<p>我提醒它用 <code>python -m http.server</code> 做静态服务器，因为过去我遇到过获取数据的应用从磁盘文件加载时损坏的问题（相对于从 localhost 服务器加载）。在这个具体案例中这可能并非必要，但我的提示词肌肉记忆已经把 <code>python -m http.server</code> 内化进去了！</p>
+<p>我在<a href="05-annotated-prompts/agentic-manual-testing.html">智能体手动测试一章</a>中描述了 <code>uvx rodney --help</code> 技巧。Rodney 是浏览器自动化软件，可以用 <code>uvx</code> 安装，其 <code>--help</code> 输出被设计来教会智能体使用该工具所需的一切。</p>
+<p>我推测告诉 Claude 将邮件效果和博客主页内容对比，足以让它自信地验证新修改是否正确工作，因为我最近发布了符合新要求的内容。</p>
+<p>你可以在<a href="https://claude.ai/code/session_01BibYBuvJi2qNUyCYGaY3Ss">这里看完整会话</a>，如果那不行我有一份展示所有独立工具调用的<a href="https://gisthost.github.io/?e906e938100ab42f4d6a932505219324/page-001.html#msg-2026-04-18T00-13-57-081Z">替代记录</a>。</p>
+<p><a href="https://github.com/simonw/tools/pull/268">最终 PR</a> 做了恰好正确的修改。它给拉取博客内容的 SQL 查询增加了一个 UNION 子句，过滤掉了草稿 beat 和那些 <code>note</code> 栏为空的 beat：</p>
+<pre><code class="language-sql">... union all
+select
+  id,
+  'beat' as type,
+  title,
+  created,
+  slug,
+  'No HTML' as html,
+  json_object(
+    'created', date(created),
+    'beat_type', beat_type,
+    'title', title,
+    'url', url,
+    'commentary', commentary,
+    'note', note
+  ) as json,
+  url as external_url
+from blog_beat
+where coalesce(note, '') != '' and is_draft = 0
+union all ...
+</code></pre>
+<p>同时，它还推算出了 beat 类型到正式名称的映射——推测是从探索参考代码库时读取的 <a href="https://github.com/simonw/simonwillisonblog/blob/2e9d7ebe64da799b3927e61b4f85d98f7e9bc9aa/blog/models.py#L545-L551">Django ORM 定义</a>中推导出来的：</p>
+<pre><code class="language-javascript">const beatTypeDisplay = {
+  release: 'Release',
+  til: 'TIL',
+  til_update: 'TIL updated',
+  research: 'Research',
+  tool: 'Tool',
+  museum: 'Museum'
+};
+</code></pre>
+<p>让智能体拿另一个代码库当参考，是用最少附加信息传达复杂概念的强大快捷方式。</p>
+<hr>
+<blockquote>
+<p>原文：<a href="https://simonwillison.net/guides/agentic-engineering-patterns/adding-a-new-content-type/">https://simonwillison.net/guides/agentic-engineering-patterns/adding-a-new-content-type/</a> · 翻译日期：2026-05-06</p>
+</blockquote>
+<div style="break-before: page; page-break-before: always;"></div><!-- source: https://simonwillison.net/guides/agentic-engineering-patterns/prompts/ | translated: 2026-05-06 -->
+<h1 id="我使用的提示词"><a class="header" href="#我使用的提示词">我使用的提示词</a></h1>
+<blockquote>
+<p>[!ai-summary] 核心摘要</p>
+<p><strong>核心观点</strong>：Simon 实际使用的四个提示词模板，附带详细注解：</p>
+<ol>
+<li><strong>Artifacts 提示词</strong>：让 Claude 构建单文件 HTML+JS 应用，特别强调不用 React（避免构建步骤），要求有“a single HTML file with no external dependencies“</li>
+<li><strong>校对提示词</strong>：Simon 坚持表达观点和使用 “I” 人称的内容必须自己写，但用 LLM 审校文本。提示词要求识别拼写错误、语法问题、不通顺句子，但<strong>不重写内容也不改变语气</strong></li>
+<li><strong>替代文本提示词</strong>：为无障碍目的给图片生成 alt 文本，特别适合和 Claude Opus 配合使用</li>
+<li><strong>播客摘要提示词</strong>：将播客转录文本粘贴进去，提取精彩引用和亮点</li>
+</ol>
+<p><strong>我的解读</strong>：Simon 对提示词使用的边界感很强——LLM 帮他审校但不替他写有观点的文字、帮他描述图片但需要他亲自编辑。这和他对 vibe coding 的定义一致：工具是增强物，不是替代物。校对提示词中的“不要改变我的语气“那条特别重要——它是一个很好的提示词设计原则：说清楚模型不能做什么和说清楚要做什么同样重要。</p>
+</blockquote>
+<hr>
+<blockquote>
+<p>[!ai-summary]
+<strong>原文提示</strong>：以下为 Simon Willison 实际使用的英文提示词。每段提示词后附中文翻译，帮助中文读者理解 Simon 是如何给 LLM 下指令的。</p>
+</blockquote>
+<p>指南的这一部分将持续更新我实际使用的提示词，在相关章节中以链接引用。</p>
+<h2 id="artifacts"><a class="header" href="#artifacts">Artifacts</a></h2>
+<p>我频繁使用 Claude 的 Artifacts 功能来做原型和构建小型 HTML 工具。Artifacts 是 Claude 常规聊天中用 HTML 和 JavaScript 构建应用并直接显示在聊天界面中的功能。OpenAI 和 Gemini 提供类似功能，各自称为 Canvas。</p>
+<p>模型喜欢用 React 来做这些。我不喜欢 React 需要额外构建步骤，这让我无法从 Artifact 复制粘贴代码到别处做静态托管，所以我在 Claude 中用以下定制说明的项目来创建 Artifacts：</p>
+<blockquote><!-- 英文原文（Simon 实际使用的提示词） -->
+<p>Build everything as a single HTML file with no external dependencies.</p>
+<p>No React. No JSX.</p>
+<p>No frameworks at all.</p>
+<p>Everything in a single file, including CSS in a <code>&lt;style&gt;</code> tag and JavaScript in a <code>&lt;script&gt;</code> tag.</p>
+<p>The file should work when opened in a browser directly from the filesystem.</p>
+</blockquote>
+<blockquote><!-- 中文翻译 -->
+<p>所有内容构建为单一 HTML 文件，无外部依赖。</p>
+<p>不使用 React。不使用 JSX。</p>
+<p>完全不使用任何框架。</p>
+<p>所有内容在一个文件中，包括在 <code>&lt;style&gt;</code> 标签内的 CSS 和在 <code>&lt;script&gt;</code> 标签内的 JavaScript。</p>
+<p>文件应能直接在文件系统中用浏览器打开时正常工作。</p>
+</blockquote>
+<h2 id="校对"><a class="header" href="#校对">校对</a></h2>
+<p>我不让 LLM 为我的博客写文本。我的底线是：任何表达观点或使用「我」人称的内容必须由我撰写。我允许 LLM 修改代码文档，但如果带有我的名字和个性的东西，我自己写。</p>
+<p>我确实用 LLM 来校对我发布的文本。这是我当前的校对提示词，我在 Claude 项目中用作定制说明：</p>
+<blockquote><!-- 英文原文（Simon 实际使用的提示词） -->
+<p>Proofread this text.</p>
+<p>Check for spelling errors, grammar mistakes, sentences that don’t read properly and anything I should change to improve the writing.</p>
+<p>Do NOT rewrite my text or change the voice. I just want suggestions.</p>
+<p>Keep the feedback quite brief - present bullet points unless you have specific new wording to suggest.</p>
+</blockquote>
+<blockquote><!-- 中文翻译 -->
+<p>请审校此文本。</p>
+<p>检查拼写错误、语法错误、读起来不通顺的句子，以及任何我应该修改来改善文章的地方。</p>
+<p>不要重写我的文本，不要改变语气。我只需要建议。</p>
+<p>保持反馈相当简洁——用要点形式呈现，除非你有具体的新措辞建议。</p>
+</blockquote>
+<h2 id="替代文本"><a class="header" href="#替代文本">替代文本</a></h2>
+<p>我用这个提示词配合图片来帮助撰写用于无障碍访问的替代文本初稿。</p>
+<blockquote><!-- 英文原文（Simon 实际使用的提示词） -->
+<p>Write alt text for this image.</p>
+<p>Describe what’s in the image in a way that would be useful to someone who can’t see it.</p>
+<p>Pay attention to the most important numbers and details in any charts or graphs.</p>
+<p>Keep it concise but don’t miss anything important.</p>
+</blockquote>
+<blockquote><!-- 中文翻译 -->
+<p>请为此图片撰写替代文本。</p>
+<p>以对无法看到图片的人有用的方式描述图片中的内容。</p>
+<p>关注任何图表或图形中最重要的数字和细节。</p>
+<p>保持简洁但不要遗漏任何重要内容。</p>
+</blockquote>
+<p>我通常用 Claude Opus 来做这个，我发现它在替代文本方面有极高的品味。它经常自作主张做出编辑决定，比如只突出图表中最有趣的数字。</p>
+<p>这些决策不一定总是对的。替代文本应该传达图片所要传达的关键含义。我经常自己编辑这个提示词产生的文本，或者追加提示告诉它扩展某些描述或删除多余信息。</p>
+<p>有时我把多张图片传到同一个对话中，由这个提示词驱动，因为这样模型可以在描述后续图片时引用第一张图片传达的信息。</p>
+<h2 id="播客摘要"><a class="header" href="#播客摘要">播客摘要</a></h2>
+<p>我作为<a href="https://simonwillison.net/tags/podcast-appearances/">播客嘉宾</a>之后，喜欢发布一篇博客文章，包含从对话中提取的引用亮点。我先把播客转录文本粘贴到具有以下定制说明的 Claude Project 中：</p>
+<blockquote><!-- 英文原文（Simon 实际使用的提示词） -->
+<p>I need to extract highlights from this podcast transcript for a blog post.</p>
+<p>Identify the most interesting things that were said.</p>
+<p>For each highlight, provide:</p>
+<ul>
+<li>The quote itself</li>
+<li>A brief description of the context around the quote</li>
+<li>Who said it</li>
+</ul>
+<p>Aim for 8-15 highlights. I will review and edit them before publishing.</p>
+<p>Focus on parts of the conversation that would be interesting to someone who hasn’t listened to the full podcast.</p>
+<p>Do not write a long introduction. I just need the highlights, in the order they appear in the conversation.</p>
+</blockquote>
+<blockquote><!-- 中文翻译 -->
+<p>我需要从此播客转录文本中提取亮点用于一篇博客文章。</p>
+<p>识别对话中最有意思的部分。</p>
+<p>对每个亮点，提供：</p>
+<ul>
+<li>引用本身</li>
+<li>引用上下文的简要描述</li>
+<li>是谁说的</li>
+</ul>
+<p>目标是 8-15 个亮点。我将在发布前审查和编辑它们。</p>
+<p>专注于对话中没有听过完整播客的人会觉得有趣的部分。</p>
+<p>不要写长篇引言。我只需要亮点，按对话中出现的顺序排列。</p>
+</blockquote>
+<p>这里是<a href="https://claude.ai/share/713e7c9a-66cb-4c24-a9e2-028ad96ec23b">示例输出</a>，是在粘贴了 Lenny Rachitsky 的 <a href="https://www.lennysnewsletter.com/p/an-ai-state-of-the-union">An AI state of the union</a> 转录文本之后的结果。</p>
+<hr>
+<blockquote>
+<p>原文：<a href="https://simonwillison.net/guides/agentic-engineering-patterns/prompts/">https://simonwillison.net/guides/agentic-engineering-patterns/prompts/</a> · 翻译日期：2026-05-06</p>
+</blockquote>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr-ef4e11c1.min.js"></script>
+        <script src="mark-09e88c2c.min.js"></script>
+        <script src="searcher-c2a407aa.js"></script>
+
+        <script src="clipboard-1626706a.min.js"></script>
+        <script src="highlight-abc7f01d.js"></script>
+        <script src="book-a0b12cfe.js"></script>
+
+        <!-- Custom JS scripts -->
+
+        <script>
+        window.addEventListener('load', function() {
+            window.setTimeout(window.print, 100);
+        });
+        </script>
+
+
+    </div>
+    </body>
+</html>
